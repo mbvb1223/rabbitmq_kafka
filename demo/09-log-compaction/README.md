@@ -200,10 +200,10 @@ Kafka stores each group's latest committed offset in a compacted topic.
 
 ## Checklist
 
-- [ ] Act 1: 7 records before compaction, including the tombstone
-- [ ] Act 2: after the tick, 4 records, offsets with gaps, and the `cleaned log` line in `log-cleaner.log`
-- [ ] Act 3: the tombstone is gone only after a second tick
-- [ ] Act 4: `rebuild.php` prints user-1 v3 and user-2 v2, no user-3
-- [ ] `__consumer_offsets` shows `cleanup.policy=compact`
-- [ ] RabbitMQ: the stream still returns all 7 versions
-- [ ] I can explain why the active segment is never compacted and why tombstones stay for `delete.retention.ms`
+- [x] Act 1: 7 records before compaction, including the tombstone
+- [x] Act 2: after the tick, 4 records, offsets with gaps, and the `cleaned log` line in `log-cleaner.log`
+- [x] Act 3: the tombstone is gone only after a second tick
+- [x] Act 4: `rebuild.php` prints user-1 v3 and user-2 v2, no user-3
+- [x] `__consumer_offsets` shows `cleanup.policy=compact`
+- [x] RabbitMQ: the stream still returns all 7 versions
+- [x] I can explain why the active segment is never compacted and why tombstones stay for `delete.retention.ms`
