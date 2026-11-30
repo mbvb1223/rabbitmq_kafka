@@ -243,9 +243,9 @@ demo/bin/kafka kafka-console-consumer --topic share.jobs --from-beginning --max-
 
 ## Checklist
 
-- [ ] RabbitMQ: the poison job hit `share.dead` with `reason=delivery_limit` after 6 deliveries
-- [ ] RabbitMQ: a frozen worker held a job; `kill -9` got it redelivered at once
-- [ ] Kafka: a consumer group left 2 of 3 workers idle; a share group kept all 3 busy on 1 partition
-- [ ] Kafka: `--release` showed `Delivery:1` to `5`, then the record was archived with no DLQ
-- [ ] Kafka: the stuck worker's record came back ~30 s later as `Delivery:2`, and the topic still held every record
-- [ ] I can explain why a PHP shop can't adopt share groups today
+- [x] RabbitMQ: the poison job hit `share.dead` with `reason=delivery_limit` after 6 deliveries
+- [x] RabbitMQ: a frozen worker held a job; `kill -9` got it redelivered at once
+- [x] Kafka: a consumer group left 2 of 3 workers idle; a share group kept all 3 busy on 1 partition
+- [x] Kafka: `--release` showed `Delivery:1` to `5`, then the record was archived with no DLQ
+- [x] Kafka: the stuck worker's record came back ~30 s later as `Delivery:2`, and the topic still held every record
+- [x] I can explain why a PHP shop can't adopt share groups today
