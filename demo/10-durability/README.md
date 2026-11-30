@@ -368,9 +368,9 @@ docker compose -f demo/10-durability/compose.yaml --profile rabbitmq down -v
 
 ## Checklist
 
-- [ ] Kafka Act 1: a plain kill gives LOST 0; with a 3 s stall, LOST ≈ 3 s of traffic while the producer reports 0 failures
-- [ ] Kafka Act 2: same chaos with `acks=all` + `min.insync.replicas=2` gives LOST 0, and acks pause instead
-- [ ] Kafka Act 3: 2 of 3 down shows `NOT_ENOUGH_REPLICAS` at the broker and "Message timed out" in PHP
-- [ ] RabbitMQ Acts 1-3: LOST 0 every time; confirms wait instead, and "never confirmed" ≠ "not stored"
-- [ ] I can explain why `docker kill` can't show the fsync difference, and Vanlightly's counterpoint
-- [ ] Both profiles are down with `down -v` (no leftover nodes or anonymous volumes)
+- [x] Kafka Act 1: a plain kill gives LOST 0; with a 3 s stall, LOST ≈ 3 s of traffic while the producer reports 0 failures
+- [x] Kafka Act 2: same chaos with `acks=all` + `min.insync.replicas=2` gives LOST 0, and acks pause instead
+- [x] Kafka Act 3: 2 of 3 down shows `NOT_ENOUGH_REPLICAS` at the broker and "Message timed out" in PHP
+- [x] RabbitMQ Acts 1-3: LOST 0 every time; confirms wait instead, and "never confirmed" ≠ "not stored"
+- [x] I can explain why `docker kill` can't show the fsync difference, and Vanlightly's counterpoint
+- [x] Both profiles are down with `down -v` (no leftover nodes or anonymous volumes)

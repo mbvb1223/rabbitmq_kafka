@@ -35,7 +35,7 @@ Fill **Your notes** while you learn. The scores are my starting point.
 | 07 | replay | 6 min | low-medium | short | low | Q&A pocket | [NOTES](../07-replay/NOTES.md) |
 | 08 | share groups | 8 min | medium | 31 s lock wait | **high**: orphan CLI consumers, batching skew | Q&A pocket | [NOTES](../08-share-groups/NOTES.md) |
 | 09 | log compaction | 6 min | medium | ~23 s cleaner wait | medium | slide 13, Q&A pocket | [NOTES](../09-log-compaction/NOTES.md) |
-| 10 | durability | 6 min | **high**: 61k lost, 0 errors | ~10 s failover | **high**: 3-node clusters, freeze choreography, ~1.5 GB extra RAM | pre-recorded, Q&A pocket | |
+| 10 | durability | 6 min | **high**: 61k lost, 0 errors | ~10 s failover | **high**: 3-node clusters, freeze choreography, ~1.5 GB extra RAM | pre-recorded, Q&A pocket | [NOTES](../10-durability/NOTES.md) |
 
 ## 3. Recommended run-of-show (~12 min of the 45)
 
@@ -76,6 +76,8 @@ A comparison is broker + protocol + client library. Several "RabbitMQ can't" / "
 | Kafka share groups (a real queue) | Kafka 4.2+ | php-rdkafka: no binding (librdkafka has it as Preview since 2.15.0; our image has 2.14.1). Experimental `lisachenko/kafka-client` claims a `KafkaShareConsumer` | Java `KafkaShareConsumer` | 08 |
 | Notice a frozen consumer | heartbeats | php-amqplib defaults to `heartbeat: 0`, so a stuck worker holds its job until `consumer_timeout` (30 min) | | 08 |
 | State from a compacted topic (KTable, state stores) | compaction is broker-side, any client can read it | no Kafka Streams: hand-roll `assign()` from the beginning + a map, and PHP-FPM keeps no state between requests (long-running worker or Redis/APCu) | Java Kafka Streams | 09 |
+| See why a Kafka write is refused | the broker returns `NOT_ENOUGH_REPLICAS` per request | librdkafka retries it silently until `message.timeout.ms` (300 s default), then reports only `Local: Message timed out`; `'debug' => 'msg'` shows it | the Java producer logs a WARN per retry with the real error | 10 |
+| Survive the death of the node you're connected to | the other nodes take over (quorum queue ~1 s) | php-amqplib doesn't reconnect: the publisher dies with its node; connect to another node and write your own reconnect + resend-unconfirmed loop. librdkafka fails over by itself | RabbitMQ Java / .NET clients have automatic connection recovery | 10 |
 | KIP-848 consumer groups | Kafka 4.0+ | works only if the image's librdkafka is ≥ 2.12: `php:8.4-cli` (Debian trixie) ships 2.8.0, Alpine 3.24 ships 2.14.1 | Java client 4.0+ | 02 |
 | Many workers | | no threads: fork with `pcntl`, one connection per process; librdkafka's threads don't survive `pcntl_fork()` | threads in one process | 02 |
 | Install | | php-amqplib: pure PHP. php-rdkafka: C extension + librdkafka in every image | | 01 |
@@ -91,7 +93,7 @@ A comparison is broker + protocol + client library. Several "RabbitMQ can't" / "
 
 ## Checklist
 
-- [ ] I finished demos 01-10 and filled **Your notes**
+- [x] I finished demos 01-10 and filled **Your notes**
 - [ ] I can defend every **Verdict** in the matrix, including the two where Kafka wins
 - [ ] I picked the live demos and timed them end to end
 - [ ] I updated the slide skeleton in `docs/03-topic-proposal.md` with the picks

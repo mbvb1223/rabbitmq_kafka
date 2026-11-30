@@ -15,7 +15,7 @@ Each demo proves **one** claim from [../docs/03-topic-proposal.md](../docs/03-to
 | 07 | [replay](07-replay/README.md) | both can replay; who stores the offset differs | Q&A | [x] |
 | 08 | [share-groups](08-share-groups/README.md) | Kafka's real queue (4.2+): what it fixes, what it doesn't, and why PHP can't use it | 2 | [x] |
 | 09 | [log-compaction](09-log-compaction/README.md) | where Kafka genuinely wins: latest value per key | 13 | [x] |
-| 10 | [durability](10-durability/README.md) | what "acknowledged" means: `acks`/`min.insync.replicas` vs quorum fsync | 3 | [ ] |
+| 10 | [durability](10-durability/README.md) | what "acknowledged" means: `acks`/`min.insync.replicas` vs quorum fsync | 3 | [x] |
 | 99 | [final](99-final/README.md) | the comparison matrix + which demos go on stage | all | [ ] |
 
 Every demo README ends with its own `## Checklist`.
