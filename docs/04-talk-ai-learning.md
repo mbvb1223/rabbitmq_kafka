@@ -2,13 +2,13 @@
 
 An English technical sharing talk, using RabbitMQ and Kafka as a learning case study.
 
-**Format:** two parts. Part 1, how my learning changed before AI and now: five slides, about 7 minutes. Part 2, applying it to RabbitMQ vs Kafka: about 10 minutes, with two short prerecorded clips. Then 3 minutes of Q&A. Durations are proposed, not confirmed. Audience: developers; no detailed broker knowledge required.
+**Format:** two parts. Part 1, how my learning changed before AI and now: six slides, about 7.5 minutes. Part 2, applying it to RabbitMQ vs Kafka: about 9.5 minutes, with two short prerecorded clips. Then 3 minutes of Q&A. Durations are proposed, not confirmed. Audience: developers; no detailed broker knowledge required.
 
 **Main idea:** AI helps build explanations and experiments. Predicting, running, and explaining the result helps turn them into understanding.
 
 **Status:** part 1 script drafted on 6 December 2026; part 2 is still draft material from the previous seven-slide version. The video clips have not been created or embedded. The timings are rehearsal targets, not measured delivery times. Verify the first-person details before presenting; the script does not imply that every demo in this repository was personally run.
 
-**Slide deck:** part 1 only (five slides, with build steps). Part 2 slides come later; the previous seven-slide deck is in git at `c327940`. [Open the offline HTML deck](slides/index.html) in a browser; its styles and scripts live in `slides/style.css` and `slides/app.js`. Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
+**Slide deck:** part 1 only (six slides, with build steps). Part 2 slides come later; the previous seven-slide deck is in git at `c327940`. [Open the offline HTML deck](slides/index.html) in a browser; its styles and scripts live in `slides/style.css` and `slides/app.js`. Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
 
 **Before presenting:** on slide 3, press **V**, select **Choose local video**, select clip A, and click **Play**. Repeat on slide 4 for clip B. During the talk, press **V** and then **Play** at the stage cues below. The selected files stay on your computer and must be selected again if you reload or reopen the deck.
 
@@ -21,14 +21,15 @@ An English technical sharing talk, using RabbitMQ and Kafka as a learning case s
 | 1 | 3 | Now: the same three steps | 2.5 min | 2:30–5:00 | AI changed each step: curated docs, a tutorial for my stack, debugging in context. |
 | 1 | 4 | The new trap | 1.25 min | 5:00–6:15 | Cheap practice brings a new trap: it runs ≠ I understand. |
 | 1 | 5 | The loop I use now | 0.75 min | 6:15–7:00 | Ask → Predict → Run → Explain. |
-| 2 | — | RabbitMQ vs Kafka | ~10 min | 7:00–17:00 | To define with the part 2 examples. |
+| 1 | 6 | The hard part | 0.5 min | 7:00–7:30 | The hard part moved: from making it work to making sure I understand. |
+| 2 | — | RabbitMQ vs Kafka | ~9.5 min | 7:30–17:00 | To define with the part 2 examples. |
 | — | — | Q&A | 3 min | 17:00–20:00 | Discuss the learning method or the demo's scope. |
 
 Part 2 draft, old slide numbers: on slide 3, ask for a prediction, play clip A, then advance to slide 4 to explain the result. On slide 4, ask what to change, play clip B, then advance to slide 5. This keeps each answer hidden until after the audience has made a prediction. Use separate clips so clip A cannot reveal the second answer early.
 
 ## Part 1 — How I learn: before AI and now
 
-Five slides, about 7 minutes: the same three learning steps (docs, tutorial, errors) before AI and now, the new trap cheap practice created, and the loop that leads into part 2. The paragraphs below are proposed spoken English. Vietnamese stage cues are instructions for the presenter and are not spoken.
+Six slides, about 7.5 minutes: the same three learning steps (docs, tutorial, errors) before AI and now, the new trap cheap practice created, the loop, and one closing point, the hard part, that leads into part 2. The paragraphs below are proposed spoken English. Vietnamese stage cues are instructions for the presenter and are not spoken.
 
 ### Slide 1 — How I learn a new technology
 
@@ -82,7 +83,7 @@ Third, errors. Now I debug together with AI, in my own context. In one Kafka dem
 
 ### Slide 4 — The new trap: it runs, so I think I understand
 
-**On screen:** “Practice is cheap now.” A terminal lists the ten demos, each “✓ done”. Click 1 turns the checks into “?” and shows “It runs ≠ I understand”; click 2 “Clear ≠ correct”; click 3 the closing line.
+**On screen:** “Practice is cheap now.” A terminal lists the ten demos, each “✓ done”. Click 1 turns the checks into “?” and shows “It runs ≠ I understand”; click 2 “Clear ≠ correct”.
 
 **Stage cue:** Dừng một nhịp sau “before I could explain it.” Chỉ hứa trước ví dụ delivery limit, không kể ở đây; để dành cho phần 2.
 
@@ -92,15 +93,13 @@ So practice became cheap. I had ten working demos much faster than I could have 
 And that created a new problem. I could follow the commands, and the demos worked, but I couldn't always explain what they did or why the result mattered. A working demo made me feel I understood something before I could explain it.
 
 There's a second trap. AI explains things clearly and confidently, and a clear explanation is easy to believe. But clear is not the same as correct. In part two, I'll show you a setting where our first explanation was wrong, and only running it showed us.
-
-Before AI, the hard part was getting something to work. Now, the hard part is making sure I actually understand it.
 <!-- script-end -->
 
 ### Slide 5 — The loop I use now
 
-**On screen:** Ask → Predict → Run → Explain, one click each; a return arrow “change one thing, predict again” draws with Explain. Last click: “Notes in English + Vietnamese” and “Part 2 · RabbitMQ vs Kafka →”.
+**On screen:** Ask → Predict → Run → Explain, one click each; a return arrow “change one thing, predict again” draws with Explain. Last click: “Notes in English + Vietnamese”.
 
-**Stage cue:** Chỉ giới thiệu nhanh bốn bước; phần 2 áp dụng từng bước, slide cuối của cả talk mới tổng kết. Chuyển slide ngay sau câu cuối.
+**Stage cue:** Chỉ giới thiệu nhanh bốn bước; phần 2 áp dụng từng bước, slide cuối của cả talk mới tổng kết vòng lặp.
 
 <!-- script-start -->
 So I changed how I learn with AI. I use a simple loop.
@@ -108,8 +107,20 @@ So I changed how I learn with AI. I use a simple loop.
 Ask one concrete question. Predict the result before running anything. Run the experiment and look for the evidence. Then explain the result in my own words. If I can't explain it, that's exactly where I need to dig.
 
 I also keep short notes in English and Vietnamese. English connects me to the documentation. Vietnamese checks that I really understood.
+<!-- script-end -->
 
-Let's see what this loop taught me about RabbitMQ and Kafka.
+### Slide 6 — The hard part
+
+**On screen:** “The hard part”. “Before AI: Making it work” is visible; click 1 strikes it through and shows “Now: Making sure I understand”, then a small “Part 2 · RabbitMQ vs Kafka →”.
+
+**Stage cue:** Nói ngắn, như trải nghiệm của mình, không khuyên khán giả. Không tóm tắt lại các slide trước; đồng nghiệp đã nắm phần docs/tutorial/lỗi.
+
+<!-- script-start -->
+Looking back, one thing changed for me.
+
+Before AI, the hard part was making something work. Now, the hard part is making sure I understand it.
+
+That's what I tried to keep in mind while learning RabbitMQ and Kafka. Here's what I found.
 <!-- script-end -->
 
 ## Part 2 — RabbitMQ vs Kafka (draft material, to rework)
