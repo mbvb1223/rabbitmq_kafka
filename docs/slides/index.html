@@ -3,122 +3,180 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Learning with AI: From Answers to Experiments</title>
+  <title>How I learn: before AI and now</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main id="viewport" aria-label="Presentation">
     <div id="deck">
-      <section id="s1" class="slide cover active" aria-label="Slide 1: Learning with AI">
-        <p class="eyebrow">A RabbitMQ and Kafka learning story</p>
-        <h1>Learning<br>with <span class="accent">AI</span></h1>
-        <p class="subtitle">From Answers to Experiments</p>
-        <p class="case">PHP demos, real observations, better questions</p>
-        <p class="question">I could run it.<br>Could I explain it?</p>
-        <span class="page">01 / 07</span>
-        <aside class="notes-source">0:00–1:30. Open with the gap between producing a working demo and understanding it. AI helped build ten demos. While working through demo 03, following the commands still left questions about the purpose and parameters. Describe this as your learning experience, without claiming that you personally ran every demo.
 
-Suggested opening: “AI helped me build ten demos. But when I started working through them, I realized I could follow the commands without understanding what was happening.”
+      <section id="s1" class="slide cover active" aria-label="Slide 1: How I learn a new technology">
+        <p class="eyebrow anim">A RabbitMQ and Kafka learning story</p>
+        <h1 class="anim" style="--d:.15s">How I learn<br>a new <span class="accent">technology</span></h1>
+        <p class="subtitle anim" style="--d:.3s">before AI and now</p>
+        <p class="question anim" style="--d:.9s">The last time you learned something new for work, <em>where did you start?</em></p>
+        <ol class="agenda anim" style="--d:.5s">
+          <li class="on"><span>01</span>How my learning changed</li>
+          <li><span>02</span>RabbitMQ vs Kafka</li>
+        </ol>
+        <span class="page"></span>
+        <aside class="notes-source">0:00–1:00. Open with the question on the right. Pause 2–3 seconds; nobody needs to answer.
 
-Source: docs/04-talk-ai-learning.md, original learning timeline and 20 October example. The full proposed script is in ../04-talk-ai-learning.md.</aside>
+Then: PHP developer, needed to understand RabbitMQ and Kafka well enough to choose between them, not just repeat a comparison table. Noticed the way you learn has changed. Announce the two parts.
+
+Full script: ../04-talk-ai-learning.md, Part 1, Slide 1.</aside>
       </section>
-      <section id="s2" class="slide" aria-label="Slide 2: How I changed the lesson">
-        <h2>How I changed the lesson</h2>
-        <div class="lesson">
-          <div><blockquote>“What is this<br>meant to prove?”</blockquote><p class="attribution">The question I wanted answered first</p></div>
-          <ol>
-            <li><span class="number">01</span><h3>Purpose before commands</h3><p>Explain the goal and every parameter.</p></li>
-            <li><span class="number">02</span><h3>Examples from my work</h3><p>A pricing service made compaction clearer.</p></li>
-            <li><span class="number">03</span><h3>Notes I can return to</h3><p>English and Vietnamese, with a short recap.</p></li>
-          </ol>
+
+      <section id="s2" class="slide" aria-label="Slide 2: Before AI">
+        <p class="eyebrow anim">How I used to learn</p>
+        <h2 class="anim" style="--d:.1s">Before AI</h2>
+        <span class="part">Part 1 · Before AI and now</span>
+        <div class="flow">
+          <article class="card" data-step="1">
+            <span class="num">01</span>
+            <h3>Docs</h3>
+            <div class="viz pages" aria-hidden="true"><i></i><i></i><i></i></div>
+            <p class="cost">Overview + separate pages</p>
+          </article>
+          <span class="arrow" data-step="2">→</span>
+          <article class="card" data-step="2">
+            <span class="num">02</span>
+            <h3>Tutorial</h3>
+            <div class="viz track" aria-hidden="true"><i class="gap"></i></div>
+            <p class="cost">Long, maybe outdated,<br>more than I need</p>
+          </article>
+          <span class="arrow" data-step="3">→</span>
+          <article class="card" data-step="3">
+            <span class="num">03</span>
+            <h3>Stack Overflow</h3>
+            <div class="viz ask" aria-hidden="true">
+              <span class="bubble">Has anyone seen this error?</span>
+              <span class="waiting">0 answers · waiting<b class="dots"><i>.</i><i>.</i><i>.</i></b></span>
+            </div>
+            <p class="cost">Post a question and wait</p>
+          </article>
         </div>
-        <p class="footnote">A clearer explanation gave me a better starting point for an experiment.</p><span class="page">02 / 07</span>
-        <aside class="notes-source">1:30–3:30. These are paraphrases of learning preferences recorded in the project, not screenshots or verbatim chat quotations. Explain one example: a command with unexplained parameters was hard to follow. Asking for the goal first made it possible to say what the result should tell you. Briefly mention bilingual notes and the pricing-service example. Do not add a separate compaction lesson.
+        <p class="summary" data-step="4">Every hour of practice came with <span class="accent">searching and waiting.</span></p>
+        <span class="page"></span>
+        <aside class="notes-source">1:00–2:30. One click per box as you tell it; the fourth click shows the summary line. Tell it as your own story, don't read the boxes.
 
-Transition: “A clearer explanation helped. Next, I needed a way to check whether I had understood it.”
+Docs: an overview plus one page per feature. I needed how the pieces fit together.
+Tutorial: long, maybe written for an older version, skips a step, covers parts I don't need yet.
+Stack Overflow: too new to read the error, so search, post a question, and wait.
 
-Sources: docs/04-talk-ai-learning.md, learning adjustments; demo/09-log-compaction/NOTES.md, pricing-service example.</aside>
+Optional, for a big room: "Who has lost an afternoon to a missing tutorial step?"</aside>
       </section>
-      <section id="s3" class="slide dark" aria-label="Slide 3: Twenty workers. Four partitions.">
-        <h2>Twenty workers. Four partitions.</h2>
-        <div class="prediction"><div><div class="value accent">20</div><div class="label">PHP workers</div></div><div><div class="value">4</div><div class="label">Kafka partitions</div></div></div>
-        <p class="prompt">How many workers will actually get work?</p>
-        <p class="scope">One consumer group. Each worker processes one job at a time.</p>
-        <p class="footnote">200 independent jobs, each simulating 50 ms of I/O work</p><span class="page">03 / 07</span>
-        <aside class="notes-source">3:30–5:00, including clip A. Define a worker as one PHP process. A partition is a slice of the Kafka topic. All workers belong to one ordinary consumer group and process jobs sequentially. Ask the question, wait five seconds, and take one or two guesses. Do not reveal the next slide yet.
 
-Play clip A before moving to the result: press V on this slide, then click Play. Choose the local file first if needed. The clip contains the four-partition Kafka result and the RabbitMQ reference run. After the clip, close it and move to slide 4.
+      <section id="s3" class="slide dark" aria-label="Slide 3: Now, the same three steps">
+        <p class="eyebrow anim">How I learn now</p>
+        <h2 class="anim" style="--d:.1s">Now: the same three steps</h2>
+        <span class="part">Part 1 · Before AI and now</span>
+        <div class="flow">
+          <article class="card" data-step="1">
+            <span class="num">01</span>
+            <h3>Docs</h3>
+            <p class="was"><s>Overview + separate pages</s></p>
+            <p class="gain">Official site, or an AI summary I keep locally</p>
+            <div class="chips"><span>llms.txt</span><span>Context7</span><span>docs/01-source-summary.md</span></div>
+          </article>
+          <span class="arrow" data-step="2">→</span>
+          <article class="card" data-step="2">
+            <span class="num">02</span>
+            <h3>Tutorial</h3>
+            <p class="was"><s>Long, maybe outdated, more than I need</s></p>
+            <p class="gain">Built for my stack, one question per demo</p>
+            <div class="chips"><span>PHP</span><span>Docker</span><span>10 demos × 2 brokers</span></div>
+          </article>
+          <span class="arrow" data-step="3">→</span>
+          <article class="card" data-step="3">
+            <span class="num">03</span>
+            <h3>Errors</h3>
+            <p class="was"><s>Post a question and wait</s></p>
+            <p class="gain">Debug with AI, in my own context</p>
+<pre class="code mono"><span class="c">// worker owns partition "0"</span>
+array_filter([<b>'0'</b>,'1','2']);
+<span class="c">// → "0" dropped: falsy in PHP</span></pre>
+          </article>
+        </div>
+        <p class="footnote" data-step="1">llms.txt: Stripe · Cloudflare · Next.js … · not yet: RabbitMQ, Kafka → Context7</p>
+        <span class="page"></span>
+        <aside class="notes-source">2:30–5:00. One click per box; the old pain gets struck through.
 
-Source: demo/02-scale-consumers/README.md, setup and Kafka Act 1. This scenario is not a claim about every Kafka consumption model.</aside>
+Docs: official site, or ask AI to pull the important parts into a local Markdown/HTML doc. Stripe, Cloudflare, Next.js publish llms.txt; RabbitMQ and Kafka don't, so Context7. First doc: summary of RabbitMQ's comparison page, then a bias check because RabbitMQ wrote it.
+Tutorial: PHP + Docker, ten small demos, each one question on both brokers. Before running anything: what is this doing, why do I need it?
+Errors: partition "0" story. Tell it only if you debugged it yourself; otherwise swap in your own bug.
+
+Re-check the llms.txt URLs before the talk. Sources: docs/01-source-summary.md, docs/02-related-research.md, demo/02-scale-consumers/README.md (gotchas).</aside>
       </section>
-      <section id="s4" class="slide dark" aria-label="Slide 4: Four workers got the work">
-        <h2>Four workers got the work</h2>
-        <figure class="results" aria-label="Recorded benchmark: Kafka with four partitions has 4 busy and 16 idle workers, 2.59 seconds. RabbitMQ with prefetch 10 has 20 busy workers, 0.52 seconds.">
-          <div class="legend"><span class="busy-label">Busy workers</span><span>Idle workers</span></div>
-          <div class="result-row"><div class="broker">Kafka<small>4 partitions</small></div><div class="bar"><span class="busy" style="width:20%">4</span><span class="idle" style="width:80%">16 idle</span></div><div class="elapsed">2.59 s<small>recorded run</small></div></div>
-          <div class="result-row"><div class="broker">RabbitMQ<small>Quorum queue, prefetch 10</small></div><div class="bar"><span class="busy" style="width:100%">20</span></div><div class="elapsed">0.52 s<small>recorded run</small></div></div>
-        </figure>
-        <p class="prompt result-question">What would you change?</p>
-        <p class="footnote">Same 200 × 50 ms jobs. Timing starts after workers are ready and excludes Kafka group settling.</p><span class="page">04 / 07</span>
-        <aside class="notes-source">5:00–7:00, including clip B after the explanation. The Kafka topic has four partitions. In this consumer group, each partition belongs to one worker at a time, so only four sequential workers get jobs. RabbitMQ distributes this workload to twenty ready workers with prefetch 10.
 
-Ask “What would you change?” and pause. The important lesson is to identify the constraint behind the numbers. These are recorded results from a small, I/O-simulated job benchmark, not a general throughput ranking. The timer excludes group startup and settling.
+      <section id="s4" class="slide" aria-label="Slide 4: The new trap">
+        <p class="eyebrow anim">The new trap</p>
+        <h2 class="anim" style="--d:.1s">Practice is cheap now.</h2>
+        <span class="part">Part 1 · Before AI and now</span>
+        <div class="trap-grid">
+          <div class="terminal mono anim" style="--d:.2s" aria-label="Ten demos, each finished">
+            <div class="term-bar"><i></i><i></i><i></i></div>
+            <p class="line" style="--i:0"><b class="ok">✓</b><b class="q" data-step="1">?</b>01-queue-vs-stream<em>done</em></p>
+            <p class="line" style="--i:1"><b class="ok">✓</b><b class="q" data-step="1">?</b>02-scale-consumers<em>done</em></p>
+            <p class="line" style="--i:2"><b class="ok">✓</b><b class="q" data-step="1">?</b>03-retry-dlq<em>done</em></p>
+            <p class="line" style="--i:3"><b class="ok">✓</b><b class="q" data-step="1">?</b>04-routing<em>done</em></p>
+            <p class="line" style="--i:4"><b class="ok">✓</b><b class="q" data-step="1">?</b>05-ttl-priority<em>done</em></p>
+            <p class="line" style="--i:5"><b class="ok">✓</b><b class="q" data-step="1">?</b>06-head-of-line<em>done</em></p>
+            <p class="line" style="--i:6"><b class="ok">✓</b><b class="q" data-step="1">?</b>07-replay<em>done</em></p>
+            <p class="line" style="--i:7"><b class="ok">✓</b><b class="q" data-step="1">?</b>08-share-groups<em>done</em></p>
+            <p class="line" style="--i:8"><b class="ok">✓</b><b class="q" data-step="1">?</b>09-log-compaction<em>done</em></p>
+            <p class="line" style="--i:9"><b class="ok">✓</b><b class="q" data-step="1">?</b>10-durability<em>done</em></p>
+          </div>
+          <div class="claims">
+            <p class="claim" data-step="1">It runs <span class="neq">≠</span><br>I understand</p>
+            <p class="claim" data-step="2">Clear <span class="neq">≠</span> correct</p>
+          </div>
+        </div>
+        <p class="summary" data-step="3">Before AI, the hard part was making it work.<br><span class="accent">Now, it's making sure I understand it.</span></p>
+        <span class="page"></span>
+        <aside class="notes-source">5:00–6:15. The ten demos appear on their own: "I had ten working demos much faster than I could have built them alone."
 
-Press V, then click Play for clip B, then advance to slide 5. Do not show slide 5 before the audience predicts the change.
-
-Source: demo/02-scale-consumers/README.md, RabbitMQ Act 1, Kafka Act 1, and benchmark timing definition. The original Kafka and RabbitMQ versions in this project are 4.3.1 and 4.3.6 respectively.</aside>
+Click 1: the checks turn into question marks, plus "It runs ≠ I understand". I could follow the commands but not always explain them.
+Click 2: "Clear ≠ correct". Promise the part 2 example (delivery limit); don't tell it here.
+Click 3: closing line. Pause after it.</aside>
       </section>
-      <section id="s5" class="slide dark" aria-label="Slide 5: Twenty partitions, twenty busy workers">
-        <h2>Twenty partitions,<br>twenty busy workers</h2>
-        <figure class="results" aria-label="Recorded benchmark after increasing partitions: Kafka with 20 partitions and RabbitMQ both have 20 busy workers and take approximately 0.52 seconds in this test.">
-          <div class="result-row"><div class="broker">Kafka<small>20 partitions</small></div><div class="bar"><span class="busy" style="width:100%">20 busy</span></div><div class="elapsed">0.52 s</div></div>
-          <div class="result-row"><div class="broker">RabbitMQ<small>Same queue configuration</small></div><div class="bar"><span class="busy" style="width:100%">20 busy</span></div><div class="elapsed">0.52 s</div></div>
-        </figure>
-        <p class="finding">The experiment helped me explain<br><span class="accent">what limited the workers.</span></p>
-        <p class="footnote">Recorded results for this workload. Increasing partitions also has ordering and key-mapping tradeoffs.</p><span class="page">05 / 07</span>
-        <aside class="notes-source">7:00–9:00. Discuss the result just shown in clip B. Keep twenty workers and increase the Kafka topic to twenty partitions. The project records all twenty workers busy and roughly 0.52 seconds, matching the RabbitMQ run for this workload. The earlier result reflects the chosen partition count and consumer model.
 
-Say: “The useful question became: what is limiting the workers?” Then connect back to AI: it helped construct the comparison, but looking at the changed result helped explain the mechanism. Avoid claiming these figures establish the maximum performance of either broker. Mention only that changing partitions has tradeoffs. Save key remapping and ordering details for Q&A.
+      <section id="s5" class="slide dark" aria-label="Slide 5: The loop I use now">
+        <p class="eyebrow anim">What I changed</p>
+        <h2 class="anim" style="--d:.1s">The loop I use now</h2>
+        <span class="part">Part 1 · Before AI and now</span>
+        <div class="cycle">
+          <div class="node" data-step="1"><span class="num">01</span><h3>Ask</h3><p>One concrete question.</p></div>
+          <span class="arrow" data-step="2">→</span>
+          <div class="node" data-step="2"><span class="num">02</span><h3>Predict</h3><p>Say what you expect, before running.</p></div>
+          <span class="arrow" data-step="3">→</span>
+          <div class="node" data-step="3"><span class="num">03</span><h3>Run</h3><p>Look for the evidence.</p></div>
+          <span class="arrow" data-step="4">→</span>
+          <div class="node" data-step="4"><span class="num">04</span><h3>Explain</h3><p>In my own words. Can't? Dig there.</p></div>
+          <svg class="return" data-step="4" viewBox="0 0 1136 90" aria-hidden="true">
+            <path d="M1012 6 C1012 70 1000 84 940 84 L196 84 C136 84 124 70 124 6"/>
+            <path class="head" d="M114 18 L124 5 L134 18"/>
+            <text x="568" y="72" text-anchor="middle">change one thing, predict again</text>
+          </svg>
+        </div>
+        <p class="notes-line" data-step="5"><b>Notes in English + Vietnamese</b><br>English links me to the docs. Vietnamese checks I understood.</p>
+        <p class="next" data-step="5">Part 2 · RabbitMQ vs Kafka →</p>
+        <span class="page"></span>
+        <aside class="notes-source">6:15–7:00. One click per step: Ask, Predict, Run, Explain; the loop arrow draws with Explain. Click 5: notes line and the part 2 transition.
 
-Source: demo/02-scale-consumers/README.md, Kafka Act 2. Press V to replay clip B if needed.</aside>
+Keep it quick: part 2 applies each step, and the closing slide of the talk recaps the loop. Move on right after "Let's see what this loop taught me about RabbitMQ and Kafka."</aside>
       </section>
-      <section id="s6" class="slide" aria-label="Slide 6: One assumption the experiment corrected">
-        <h2>One assumption the experiment corrected</h2>
-        <p class="parameter mono">x-delivery-limit = 3</p>
-        <div class="expectation"><div><div class="label">Expected</div><div class="value">3</div><div class="explanation">total deliveries</div></div><div><div class="label">Observed in the demo</div><div class="value accent">4</div><div class="explanation">1 initial delivery + 3 retries</div></div></div>
-        <p class="moral">A precise answer still needs a test.</p>
-        <p class="footnote">RabbitMQ quorum queue in demo 03. Delivery counts refer to the tested reject/requeue path.</p><span class="page">06 / 07</span>
-        <aside class="notes-source">9:00–11:00. Use one small correction from the AI-assisted proposal. For the tested RabbitMQ quorum-queue reject/requeue path, a delivery limit of three gave four deliveries: the initial attempt plus three retries. Explain why “three retries” and “three total attempts” are different expectations.
 
-The slide shows a summary of the recorded correction, not a verbatim AI reply. If you have the original exchange, you can show it separately. Avoid saying all six rows of the corrections table were independent AI mistakes; some were refinements or implementation changes.
-
-Optional fifteen-second aside, spoken only: commit 5c0b94c really says “No diff provided. Please provide the code differences (diff) so I can generate an appropriate commit message for you.” Skip it if behind schedule.
-
-Sources: demo/03-retry-dlq/NOTES.md and demo/99-final/README.md, section 4. Commit 5c0b94c, verified in the repository.</aside>
-      </section>
-      <section id="s7" class="slide dark" aria-label="Slide 7: A learning loop I can reuse">
-        <h2>A learning loop I can reuse</h2>
-        <div class="method"><div><p class="step">01</p><h3>Ask</h3><p>Choose one idea.<br>Explain its purpose.</p></div><div><p class="step">02</p><h3>Predict</h3><p>Write down what<br>you expect.</p></div><div><p class="step">03</p><h3>Run</h3><p>Try the smallest<br>useful experiment.</p></div><div><p class="step">04</p><h3>Explain</h3><p>Compare the result.<br>Update your notes.</p></div></div>
-        <p class="closing">AI helped me ask better questions.<br><span class="accent">The experiments helped me decide what to believe.</span></p>
-        <p class="footnote">Questions and discussion</p><span class="page">07 / 07</span>
-        <aside class="notes-source">11:00–14:00, then about three minutes for Q&A. The prediction step is a proposed improvement to the learning routine, not a claim that it happened in every past session. Walk through the loop with a familiar example and invite the audience to try it with one concept they are learning.
-
-Suggested prompt: “Help me understand one idea. Build a small experiment. Ask me to predict the result before I run it. Then help me explain what happened.”
-
-Close with the two sentences on the slide and leave it visible for Q&A. If a question expands into durability, explain that the optional demo 10 needs a separate failure scenario and is outside today's main example.
-
-Source: synthesis of the learning adjustments and recorded experiments in this repository. Full script and recording guide: ../04-talk-ai-learning.md.</aside>
-      </section>
     </div>
   </main>
   <nav id="toolbar" aria-label="Presentation controls">
-    <button id="previous" title="Previous slide (Left arrow)">Previous</button><span id="counter" aria-live="polite">1 / 7</span><button id="next" title="Next slide (Right arrow or Space)">Next</button>
-    <span class="spacer"></span><span id="status" role="status">Arrow keys to navigate</span>
-    <button id="videoButton" title="Open the relevant recorded clip (V)" hidden>Video</button><button id="notesButton" title="Speaker notes (N)">Notes</button><button id="fullButton" class="optional" title="Fullscreen (F)">Fullscreen</button><button id="printButton" class="optional" title="Print or save PDF (P)">Print / PDF</button><button id="helpButton" title="Help (?)">?</button>
+    <button id="previous" title="Previous step or slide (Left arrow)">Previous</button><span id="counter" aria-live="polite">1 / 5</span><button id="next" title="Next step or slide (Right arrow or Space)">Next</button>
+    <span class="spacer"></span><span id="status" role="status"></span>
+    <button id="videoButton" title="Open this slide's recorded clip (V)" hidden>Video</button><button id="notesButton" title="Speaker notes (N)">Notes</button><button id="fullButton" class="optional" title="Fullscreen (F)">Fullscreen</button><button id="printButton" class="optional" title="Print or save PDF (P)">Print / PDF</button><button id="helpButton" title="Help (?)">?</button>
   </nav>
   <dialog id="notesDialog" aria-labelledby="notesTitle"><button class="close" data-close>Close</button><h2 id="notesTitle">Speaker notes</h2><div id="notesContent"></div></dialog>
   <dialog id="videoDialog" aria-labelledby="videoTitle"><button class="close" data-close>Close</button><h2 id="videoTitle">Recorded demo</h2><p id="videoHint">Choose your recorded clip. This deck does not include a recording.</p><video id="player" controls playsinline preload="metadata" hidden></video><div class="video-actions"><button id="chooseClip">Choose local video</button><p id="clipName">Your file stays on this computer.</p></div><input id="clipInput" type="file" accept="video/*,.mp4,.webm,.mov"></dialog>
-  <dialog id="helpDialog" aria-labelledby="helpTitle"><button class="close" data-close>Close</button><h2 id="helpTitle">Presenting this deck</h2><dl><dt>Right / Space</dt><dd>Next slide</dd><dt>Left</dt><dd>Previous slide</dd><dt>Home / End</dt><dd>First / last slide</dd><dt>N</dt><dd>Show speaker notes</dd><dt>F</dt><dd>Toggle fullscreen</dd><dt>V</dt><dd>Choose or play clip A on slide 3, clip B on slides 4–5</dd><dt>P</dt><dd>Print all seven slides or save them as a PDF</dd><dt>Esc</dt><dd>Close an open dialog</dd></dl><p style="margin-top:20px">The deck works offline. Choose your two clips during rehearsal. They remain available until you close or reload this tab. Speaker notes appear on this screen, so keep them closed while sharing.</p><p style="margin-top:15px">For PDF output, choose “Save as PDF”, enable background graphics, and disable headers and footers. See <a href="../04-talk-ai-learning.md">the Markdown script</a> for timing, sources, and the recording guide.</p></dialog>
+  <dialog id="helpDialog" aria-labelledby="helpTitle"><button class="close" data-close>Close</button><h2 id="helpTitle">Presenting this deck</h2><dl><dt>Right / Space</dt><dd>Next step, then next slide</dd><dt>Left</dt><dd>Previous step, then previous slide</dd><dt>Home / End</dt><dd>First / last slide</dd><dt>N</dt><dd>Show speaker notes</dd><dt>F</dt><dd>Toggle fullscreen</dd><dt>V</dt><dd>Open the slide's recorded clip, on slides that have one</dd><dt>P</dt><dd>Print all slides or save them as a PDF</dd><dt>Esc</dt><dd>Close an open dialog</dd></dl><p style="margin-top:20px">Slides with build steps reveal one item per click before moving on. Speaker notes appear on this screen, so keep them closed while sharing.</p><p style="margin-top:15px">See <a href="../04-talk-ai-learning.md">the Markdown script</a> for timing, sources, and the recording guide.</p></dialog>
   <script src="app.js"></script>
 </body>
 </html>
