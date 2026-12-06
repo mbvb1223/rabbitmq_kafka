@@ -22,7 +22,8 @@ An English technical sharing talk, using RabbitMQ and Kafka as a learning case s
 | 1 | 4 | The new trap | 1.25 min | 5:00–6:15 | Cheap practice brings a new trap: it runs ≠ I understand. |
 | 1 | 5 | The loop I use now | 0.75 min | 6:15–7:00 | Ask → Predict → Run → Explain. |
 | 1 | 6 | The hard part | 0.5 min | 7:00–7:30 | The hard part moved: from making it work to making sure I understand. |
-| 2 | — | RabbitMQ vs Kafka | ~9.5 min | 7:30–17:00 | To define with the part 2 examples. |
+| 2 | 7 | Where it started | 1 min | 7:30–8:30 | Articles, and AI trained on them, can be outdated or one-sided, so I tested it myself. |
+| 2 | — | RabbitMQ vs Kafka examples | ~8.5 min | 8:30–17:00 | To define with the part 2 examples. |
 | — | — | Q&A | 3 min | 17:00–20:00 | Discuss the learning method or the demo's scope. |
 
 Part 2 draft, old slide numbers: on slide 3, ask for a prediction, play clip A, then advance to slide 4 to explain the result. On slide 4, ask what to change, play clip B, then advance to slide 5. This keeps each answer hidden until after the audience has made a prediction. Use separate clips so clip A cannot reveal the second answer early.
@@ -125,7 +126,25 @@ That's what I tried to keep in mind while learning RabbitMQ and Kafka. Here's wh
 
 ## Part 2 — RabbitMQ vs Kafka (draft material, to rework)
 
-About 10 minutes, not yet restructured. The slides below come from the previous seven-slide version and keep its numbers, which the deck, the video plan, and the stage cues still use. Candidate examples: demo 02 (partitions cap the busy workers), demo 03 (delivery limit 3 means 4 deliveries), demo 10 (`acks=1` lost ~61,000 messages with 0 producer errors). Old slide 7 is the closing candidate for the whole talk. Read the code setting on slide 6 as “delivery limit of three”; there is no need to pronounce every symbol.
+About 9.5 minutes. Slide 7 is built; the old slides after it come from the previous seven-slide version and keep its numbers, which the deck, the video plan, and the stage cues still use. Candidate examples: demo 02 (partitions cap the busy workers), demo 03 (delivery limit 3 means 4 deliveries), demo 10 (`acks=1` lost ~61,000 messages with 0 producer errors). Old slide 7 is the closing candidate for the whole talk. Read the code setting on slide 6 as “delivery limit of three”; there is no need to pronounce every symbol.
+
+### Slide 7 — Where it started
+
+**On screen:** dark slide, part label “Part 2 · RabbitMQ vs Kafka”. The quote “Most existing comparisons of these two systems were written years ago by someone who sells one of them.” with the last words highlighted, and the source `rabbitmq.com/docs/compare/kafka`. Click 1: “Ask AI to compare them, and it learns from those same articles: just as outdated, just as one-sided.” Click 2: “So I tested it myself.” with chips “10 demos · PHP · RabbitMQ 4.3 + Kafka 4.3”.
+
+**Stage cue:** Đọc chậm câu quote, nhấn vào “someone who sells one of them”. Bấm 1 khi nói “That made me think about AI”. Bấm 2 ở “So I…”.
+
+<!-- script-start -->
+This part started with one article: RabbitMQ's own page comparing itself with Kafka.
+
+It says the old rule, RabbitMQ for queueing and Kafka for streaming, is now out of date on both sides. And one sentence stuck with me: "Most existing comparisons of these two systems were written years ago by someone who sells one of them."
+
+That made me think about AI. If I ask AI to compare RabbitMQ and Kafka, it learns from those same articles. So its answer can be just as outdated, and just as one-sided.
+
+So I didn't want to take the comparison from an article, or from AI. I wanted to see the difference myself, on my own stack. I turned the claims into ten small PHP demos and ran each one on both brokers.
+
+Here are the results that surprised me.
+<!-- script-end -->
 
 ### Old slide 3 — Twenty workers. Four partitions.
 
@@ -309,6 +328,7 @@ Keep the main delivery simple. Use this table to prepare accurate answers and ch
 
 | Statement used in the talk | Evidence | Scope to preserve |
 |---|---|---|
+| “Most existing comparisons… by someone who sells one of them”; the old rule is “out of date on both sides”. | Quoted from [rabbitmq.com/docs/compare/kafka](https://www.rabbitmq.com/docs/compare/kafka), checked 6 December 2026; summary in [01-source-summary.md](01-source-summary.md). | Quote verbatim; the page may be edited later, so re-check before presenting. |
 | Before AI: docs → tutorial → Stack Overflow, with the costs on slide 2. | The presenter's own account, 6 December 2026. | Personal experience; keep it first-person. |
 | Stripe, Cloudflare, and Next.js publish `llms.txt`; RabbitMQ and Kafka don't. | Checked 6 December 2026: `docs.stripe.com/llms.txt`, `developers.cloudflare.com/llms.txt`, `nextjs.org/docs/llms.txt` returned 200; `rabbitmq.com/llms.txt` and `kafka.apache.org/llms.txt` returned 404. Standard: [llmstxt.org](https://llmstxt.org). | Sites change; re-check before presenting. |
 | Context7 gives the AI current RabbitMQ and Kafka docs. | Context7 indexes `/websites/rabbitmq` and `/apache/kafka`, checked 6 December 2026. | Describe it as one tool used in this project, not the only option. |
