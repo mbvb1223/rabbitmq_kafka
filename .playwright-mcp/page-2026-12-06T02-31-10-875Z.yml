@@ -1,0 +1,18 @@
+- generic [active]:
+  - main "Presentation" [ref=e1]:
+    - 'region "Slide 1: Learning with AI" [ref=e3]':
+      - paragraph [ref=e4]: A RabbitMQ and Kafka learning story
+      - heading "Learning with AI" [level=1] [ref=e5]: Learningwith AI
+      - paragraph [ref=e6]: From Answers to Experiments
+      - paragraph [ref=e7]: PHP demos, real observations, better questions
+      - paragraph [ref=e8]: I could run it.Could I explain it?
+      - generic [ref=e9]: 01 / 07
+  - navigation "Presentation controls" [ref=e10]:
+    - button "Previous" [disabled] [ref=e11]
+    - generic [ref=e12]: 1 / 7
+    - button "Next" [ref=e13] [cursor=pointer]
+    - status
+    - button "Notes" [ref=e14] [cursor=pointer]
+    - button "Fullscreen" [ref=e15] [cursor=pointer]
+    - button "Print / PDF" [ref=e16] [cursor=pointer]
+    - button "?" [ref=e17] [cursor=pointer]

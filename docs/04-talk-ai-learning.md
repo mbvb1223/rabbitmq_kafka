@@ -2,74 +2,121 @@
 
 An English technical sharing talk, using RabbitMQ and Kafka as a learning case study.
 
-**Format:** seven slides, two short prerecorded clips, approximately 14 minutes of presentation plus 3 minutes of Q&A. Audience: developers; no detailed broker knowledge required.
+**Format:** two parts. Part 1, how my learning changed before AI and now: five slides, about 7 minutes. Part 2, applying it to RabbitMQ vs Kafka: about 10 minutes, with two short prerecorded clips. Then 3 minutes of Q&A. Durations are proposed, not confirmed. Audience: developers; no detailed broker knowledge required.
 
 **Main idea:** AI helps build explanations and experiments. Predicting, running, and explaining the result helps turn them into understanding.
 
-**Status:** proposed narration and recording plan. The video clips have not been created or embedded. The timings are rehearsal targets, not measured delivery times. Verify the first-person details before presenting; the script does not imply that every demo in this repository was personally run.
+**Status:** part 1 script drafted on 6 December 2026; part 2 is still draft material from the previous seven-slide version. The video clips have not been created or embedded. The timings are rehearsal targets, not measured delivery times. Verify the first-person details before presenting; the script does not imply that every demo in this repository was personally run.
 
-**Slide deck:** [open the offline HTML deck](slides/04-talk-ai-learning.html) in a browser, or use the [PDF handout](slides/04-talk-ai-learning.pdf). Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
+**Slide deck:** not yet updated for the two-part structure; it still shows the previous seven slides. [Open the offline HTML deck](slides/04-talk-ai-learning.html) in a browser, or use the [PDF handout](slides/04-talk-ai-learning.pdf). Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
 
 **Before presenting:** on slide 3, press **V**, select **Choose local video**, select clip A, and click **Play**. Repeat on slide 4 for clip B. During the talk, press **V** and then **Play** at the stage cues below. The selected files stay on your computer and must be selected again if you reload or reopen the deck.
 
 ## Run of show
 
-| Slide | Title | Time | Cumulative | What the audience should remember |
-|---|---|---:|---:|---|
-| 1 | Learning with AI / From Answers to Experiments | 1.5 min | 0:00–1:30 | Having a working demo still leaves understanding to do. |
-| 2 | How I changed the lesson | 2 min | 1:30–3:30 | Ask for purpose, familiar language, and a concrete example. |
-| 3 | Twenty workers. Four partitions. | 1.5 min, including clip A | 3:30–5:00 | Make a prediction before seeing the answer. |
-| 4 | Four workers got the work | 2 min, including clip B | 5:00–7:00 | In this consumer group, four partitions kept four workers busy. |
-| 5 | Twenty partitions, twenty busy workers | 2 min | 7:00–9:00 | Changing the limiting condition changed the result. |
-| 6 | One assumption the experiment corrected | 2 min | 9:00–11:00 | Check the assumptions in an AI-assisted explanation. |
-| 7 | A learning loop I can reuse | 3 min | 11:00–14:00 | Take a small, repeatable learning routine home. |
-| — | Q&A, keeping slide 7 visible | 3 min | 14:00–17:00 | Discuss the learning method or the demo's scope. |
+| Part | Slide | Title | Time | Cumulative | What the audience should remember |
+|---|---|---|---:|---:|---|
+| 1 | 1 | How I learn a new technology | 1 min | 0:00–1:00 | Two parts: how learning changed, then RabbitMQ vs Kafka. |
+| 1 | 2 | Before AI: docs, tutorial, forum | 1.5 min | 1:00–2:30 | Every step had a cost: separate pages, long tutorials, slow help. |
+| 1 | 3 | Now: the same three steps | 2.5 min | 2:30–5:00 | AI changed each step: curated docs, a tutorial for my stack, debugging in context. |
+| 1 | 4 | The new trap | 1.25 min | 5:00–6:15 | Cheap practice brings a new trap: it runs ≠ I understand. |
+| 1 | 5 | The loop I use now | 0.75 min | 6:15–7:00 | Ask → Predict → Run → Explain. |
+| 2 | — | RabbitMQ vs Kafka | ~10 min | 7:00–17:00 | To define with the part 2 examples. |
+| — | — | Q&A | 3 min | 17:00–20:00 | Discuss the learning method or the demo's scope. |
 
-On slide 3, ask for a prediction, play clip A, then advance to slide 4 to explain the result. On slide 4, ask what to change, play clip B, then advance to slide 5. This keeps each answer hidden until after the audience has made a prediction. Use separate clips so clip A cannot reveal the second answer early.
+Part 2 draft, old slide numbers: on slide 3, ask for a prediction, play clip A, then advance to slide 4 to explain the result. On slide 4, ask what to change, play clip B, then advance to slide 5. This keeps each answer hidden until after the audience has made a prediction. Use separate clips so clip A cannot reveal the second answer early.
 
-## Presenter script
+## Part 1 — How I learn: before AI and now
 
-The paragraphs below are proposed spoken English. Vietnamese stage cues are instructions for the presenter and are not spoken. Read the code setting on slide 6 as “delivery limit of three”; there is no need to pronounce every symbol.
+Five slides, about 7 minutes: the same three learning steps (docs, tutorial, errors) before AI and now, the new trap cheap practice created, and the loop that leads into part 2. The paragraphs below are proposed spoken English. Vietnamese stage cues are instructions for the presenter and are not spoken.
 
-### Slide 1 — Learning with AI / From Answers to Experiments
+### Slide 1 — How I learn a new technology
 
-**On screen:** the title, with “A RabbitMQ and Kafka learning story” as a small subtitle.
+**On screen:** “How I learn a new technology: before AI and now”. Small agenda line: “1. How my learning changed · 2. RabbitMQ vs Kafka”.
 
-**Stage cue:** Nói chậm ở hai câu đầu. Dừng một nhịp sau “understanding them”. Không mở bằng lịch sử AI hay danh sách tính năng của hai broker.
-
-<!-- script-start -->
-AI helped me build the demos. Understanding them was the next step.
-
-I started this project because I wanted to understand RabbitMQ and Kafka in a way that mattered to my work with PHP. There were plenty of articles and comparison tables. I could read the features, but I still wanted to know what they meant when an application was actually running.
-
-With AI, it became much easier to turn a question into code, commands, and a small example. The project grew into a set of ten demos.
-
-Then I reached a familiar problem: I could follow the commands, but I could not always explain what they did or why the result mattered. A working example can make you feel that you understand something before you can explain it yourself.
-
-Today I want to share how I changed that learning process. We will use one small experiment, make a prediction, and see what happens when we change one condition.
-<!-- script-end -->
-
-### Slide 2 — How I changed the lesson
-
-**On screen:** “Purpose before commands” · “Examples from my work” · “Notes I can return to”. The notes example includes English and Vietnamese.
-
-**Stage cue:** Đây là các cách diễn đạt lại nhu cầu học, không phải ảnh chụp hay trích nguyên văn cuộc trò chuyện. Kể một ví dụ rõ thay vì đọc ba bullet.
+**Stage cue:** Mở bằng câu hỏi, dừng 2–3 giây cho khán giả nghĩ; không cần ai trả lời. Không giới thiệu tính năng broker ở đây.
 
 <!-- script-start -->
-The first improvement came from explaining how I wanted to learn.
+Think about the last time you had to learn a new technology for work. Where did you start?
 
-Sometimes the answer started with several commands. I needed the purpose first. What problem are we solving? What should I pay attention to? What would this look like in a real application?
+For me, the most recent one was message brokers. I work with PHP, and I wanted to understand RabbitMQ and Kafka well enough to choose between them, not just repeat a comparison table.
 
-For example, if a command publishes five jobs and makes job three fail, I want to know that before I run it. Then I know which job to follow and what the experiment is testing. The command becomes part of a story I can understand.
+Along the way, I noticed that the way I learn has changed a lot in the last few years. So this talk has two parts.
 
-I also used English and Vietnamese notes. English helped me connect the explanation to the documentation. Vietnamese helped me check that I understood the idea in my own words.
+First, I'll compare how I learned before AI with how I learn now: what got better, and one new trap I walked into.
 
-And when an explanation was too abstract, I asked for a concrete example. A pricing service, for example, gave me a reason to care about keeping the latest value for each product.
-
-AI was useful here because I could keep adjusting the lesson. But I still needed a way to check my understanding. That is where a prediction helped.
+Then I'll apply that way of learning to RabbitMQ and Kafka, and share a few things I learned about how these two brokers really differ.
 <!-- script-end -->
 
-### Slide 3 — Twenty workers. Four partitions.
+### Slide 2 — Before AI: docs, tutorial, forum
+
+**On screen:** three boxes in a row, Docs → Tutorial → Stack Overflow, each with its cost underneath: “Overview + separate pages” · “Long, maybe outdated, more than I need” · “Post a question and wait”.
+
+**Stage cue:** Kể như chuyện của chính mình, không đọc ba box. Nếu khán giả đông, hỏi nhanh: “Ai từng mất cả buổi vì một bước thiếu trong tutorial?”
+
+<!-- script-start -->
+Before AI, I always started with the official documentation. Docs are good at two things: an overview, and a page for each feature. But each page explains one piece. What I needed was how the pieces fit together in an application like mine.
+
+So next came a tutorial. A tutorial connects the pieces, but it brings its own problems. It's long. It may be written for an older version, or skip a step the author thought was obvious, and then I'm stuck searching for what's missing. And it covers things I don't need right now, so I spend time on parts that don't answer my question.
+
+Then something breaks, and this was the expensive part. When you're new to a technology, you don't yet have the knowledge or experience to read the error. So I searched Stack Overflow and forums. If nobody had hit the same problem, I posted a question and waited.
+
+Each of these steps works. But together, every hour of hands-on practice came with a lot of searching and waiting.
+<!-- script-end -->
+
+### Slide 3 — Now: the same three steps
+
+**On screen:** the same three boxes, new text: “Official site, or an AI summary I keep locally” · “A tutorial for my stack: PHP + Docker, one question per demo” · “Debug with AI, in my own context”. Footnote: “llms.txt: Stripe, Cloudflare, Next.js… · not yet: RabbitMQ, Kafka → Context7”.
+
+**Stage cue:** Mỗi box một ví dụ thật. Ví dụ partition “0”: chỉ kể nếu bạn thật sự đã debug nó; nếu không, thay bằng một lỗi bạn đã gặp. Kiểm tra lại các URL `llms.txt` trước buổi nói.
+
+<!-- script-start -->
+Today I still go through the same three steps. Each one has changed.
+
+Docs first. I can still read the official site. But I can also ask AI to pull the important parts into a short document I keep locally, as Markdown or HTML, and learn from that curated version. Many documentation sites now help with this. Stripe, Cloudflare, and Next.js publish a file called llms.txt: an index of their docs, written for AI tools. RabbitMQ and Kafka don't have one yet, so I used Context7, a tool that gives the AI current documentation for a library. The first document in this project was a summary of the RabbitMQ-versus-Kafka page on the RabbitMQ website. And since RabbitMQ wrote that page, I also asked AI to check it for bias.
+
+Second, the tutorial. Instead of a long, generic one, I asked AI to build a tutorial for me, in PHP and Docker, the stack I know best. It became ten small demos. Each one asks a single question and runs it on both brokers. And before running anything, I ask: what is this part doing, and why do I need to learn it? Knowing the purpose first turns a list of commands into a story I can follow.
+
+Third, errors. Now I debug together with AI, in my own context. In one Kafka demo, a worker silently disappeared from the results. The cause was pure PHP: that worker owned partition “0”, and PHP treats the string “0” as false, so a filter dropped it. As a beginner, that could have cost me an afternoon. With AI, it was a short conversation.
+<!-- script-end -->
+
+### Slide 4 — The new trap: it runs, so I think I understand
+
+**On screen:** “Practice is cheap now.” Below it: “It runs ≠ I understand” · “Clear ≠ correct”.
+
+**Stage cue:** Dừng một nhịp sau “before I could explain it.” Chỉ hứa trước ví dụ delivery limit, không kể ở đây; để dành cho phần 2.
+
+<!-- script-start -->
+So practice became cheap. I had ten working demos much faster than I could have built them alone.
+
+And that created a new problem. I could follow the commands, and the demos worked, but I couldn't always explain what they did or why the result mattered. A working demo made me feel I understood something before I could explain it.
+
+There's a second trap. AI explains things clearly and confidently, and a clear explanation is easy to believe. But clear is not the same as correct. In part two, I'll show you a setting where our first explanation was wrong, and only running it showed us.
+
+Before AI, the hard part was getting something to work. Now, the hard part is making sure I actually understand it.
+<!-- script-end -->
+
+### Slide 5 — The loop I use now
+
+**On screen:** Ask → Predict → Run → Explain, drawn as a loop.
+
+**Stage cue:** Chỉ giới thiệu nhanh bốn bước; phần 2 áp dụng từng bước, slide cuối của cả talk mới tổng kết. Chuyển slide ngay sau câu cuối.
+
+<!-- script-start -->
+So I changed how I learn with AI. I use a simple loop.
+
+Ask one concrete question. Predict the result before running anything. Run the experiment and look for the evidence. Then explain the result in my own words. If I can't explain it, that's exactly where I need to dig.
+
+I also keep short notes in English and Vietnamese. English connects me to the documentation. Vietnamese checks that I really understood.
+
+Let's see what this loop taught me about RabbitMQ and Kafka.
+<!-- script-end -->
+
+## Part 2 — RabbitMQ vs Kafka (draft material, to rework)
+
+About 10 minutes, not yet restructured. The slides below come from the previous seven-slide version and keep its numbers, which the deck, the video plan, and the stage cues still use. Candidate examples: demo 02 (partitions cap the busy workers), demo 03 (delivery limit 3 means 4 deliveries), demo 10 (`acks=1` lost ~61,000 messages with 0 producer errors). Old slide 7 is the closing candidate for the whole talk. Read the code setting on slide 6 as “delivery limit of three”; there is no need to pronounce every symbol.
+
+### Old slide 3 — Twenty workers. Four partitions.
 
 **On screen:** 20 workers, 4 Kafka partitions, 200 jobs, 50 ms per job. Do not show worker assignment, elapsed times, or the answer.
 
@@ -85,7 +132,7 @@ Before we look at the result: how many of those twenty workers do you expect to 
 Take a moment to choose your answer. Then watch the worker counts in the recording.
 <!-- script-end -->
 
-### Slide 4 — Four workers got the work
+### Old slide 4 — Four workers got the work
 
 **On screen:** Kafka: 4 busy, 16 idle, approximately 2.59 s. RabbitMQ: 20 busy, approximately 0.52 s. Label the measurements “Recorded demo results”.
 
@@ -107,7 +154,7 @@ These are small simulated jobs. The measurements start after the workers are rea
 Now we have an explanation we can test. We already have twenty workers. What could we change to let more of them work?
 <!-- script-end -->
 
-### Slide 5 — Twenty partitions, twenty busy workers
+### Old slide 5 — Twenty partitions, twenty busy workers
 
 **On screen:** Kafka, same 20 workers and workload, 20 partitions → 20 busy → approximately 0.52 s. Small note: “This experiment: one sequential consumer per worker, in one group.”
 
@@ -127,7 +174,7 @@ Adding partitions also deserves thought in a real application, especially when k
 For learning, this was the valuable part: AI helped create a test I could inspect. Predicting the result gave me a way to check whether I understood the explanation.
 <!-- script-end -->
 
-### Slide 6 — One assumption the experiment corrected
+### Old slide 6 — One assumption the experiment corrected
 
 **On screen:** `x-delivery-limit = 3`; “Expected: 3 deliveries”; “Observed: 4 deliveries”; “1 initial delivery + 3 retries”. Label the case “RabbitMQ quorum queue, demo 03”.
 
@@ -147,7 +194,7 @@ This changed the kind of follow-up question I wanted to ask. I wanted to know wh
 The project collected several corrected assumptions this way. For this talk, one example is enough. The habit I want to keep is to give an explanation a chance to fail a concrete test.
 <!-- script-end -->
 
-### Slide 7 — A learning loop I can reuse
+### Old slide 7 — A learning loop I can reuse
 
 **On screen:** Ask → Predict → Run → Explain. Keep the reusable prompt available in speaker notes or the shared Markdown. Leave this slide visible during Q&A.
 
@@ -251,6 +298,11 @@ Keep the main delivery simple. Use this table to prepare accurate answers and ch
 
 | Statement used in the talk | Evidence | Scope to preserve |
 |---|---|---|
+| Before AI: docs → tutorial → Stack Overflow, with the costs on slide 2. | The presenter's own account, 6 December 2026. | Personal experience; keep it first-person. |
+| Stripe, Cloudflare, and Next.js publish `llms.txt`; RabbitMQ and Kafka don't. | Checked 6 December 2026: `docs.stripe.com/llms.txt`, `developers.cloudflare.com/llms.txt`, `nextjs.org/docs/llms.txt` returned 200; `rabbitmq.com/llms.txt` and `kafka.apache.org/llms.txt` returned 404. Standard: [llmstxt.org](https://llmstxt.org). | Sites change; re-check before presenting. |
+| Context7 gives the AI current RabbitMQ and Kafka docs. | Context7 indexes `/websites/rabbitmq` and `/apache/kafka`, checked 6 December 2026. | Describe it as one tool used in this project, not the only option. |
+| The first document summarized RabbitMQ's comparison page, then checked it for bias. | [01-source-summary.md](01-source-summary.md), [02-related-research.md](02-related-research.md). | The bias audit covers that one vendor page. |
+| A worker owning partition “0” vanished because PHP treats `"0"` as false. | [Demo 02 gotchas](../demo/02-scale-consumers/README.md#gotchas-hit-while-building-this). | Hit while building the demos. Tell it first-person only if the presenter debugged it; otherwise swap in a bug they did. |
 | The learning material includes ten demos; commands sometimes needed more explanation. | The earlier talk draft recorded the demo-03 learning difficulty on 20 October and purpose-first requests on 16 November; [demo index](../demo/README.md). | First-person narration is proposed wording. Confirm which experiences the presenter wants to describe; do not imply all ten demos were personally executed. |
 | RabbitMQ: 20 busy, approximately 0.52 s. Kafka with four partitions: 4 busy, 16 idle, approximately 2.59 s. | [Demo 02, RabbitMQ Act 1 and Kafka Act 1](../demo/02-scale-consumers/README.md); [bilingual notes](../demo/02-scale-consumers/NOTES.md). | 200 independent jobs with 50 ms simulated I/O wait; one sequential consumer per PHP worker; one Kafka consumer group; RabbitMQ prefetch 10. Recorded demo environment: RabbitMQ 4.3.6 and Kafka 4.3.1. |
 | Kafka with twenty partitions: 20 busy, approximately 0.52 s. | [Demo 02, Kafka Act 2](../demo/02-scale-consumers/README.md#act-2-add-partitions). | Same workload and worker count. A measured result under this setup, not a universal performance comparison. |
