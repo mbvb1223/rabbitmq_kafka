@@ -8,7 +8,7 @@ An English technical sharing talk, using RabbitMQ and Kafka as a learning case s
 
 **Status:** part 1 script drafted on 6 December 2026; part 2 is still draft material from the previous seven-slide version. The video clips have not been created or embedded. The timings are rehearsal targets, not measured delivery times. Verify the first-person details before presenting; the script does not imply that every demo in this repository was personally run.
 
-**Slide deck:** not yet updated for the two-part structure; it still shows the previous seven slides. [Open the offline HTML deck](slides/index.html) in a browser; its styles and scripts live in `slides/style.css` and `slides/app.js`. Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
+**Slide deck:** part 1 only (five slides, with build steps). Part 2 slides come later; the previous seven-slide deck is in git at `c327940`. [Open the offline HTML deck](slides/index.html) in a browser; its styles and scripts live in `slides/style.css` and `slides/app.js`. Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
 
 **Before presenting:** on slide 3, press **V**, select **Choose local video**, select clip A, and click **Play**. Repeat on slide 4 for clip B. During the talk, press **V** and then **Play** at the stage cues below. The selected files stay on your computer and must be selected again if you reload or reopen the deck.
 
@@ -32,7 +32,7 @@ Five slides, about 7 minutes: the same three learning steps (docs, tutorial, err
 
 ### Slide 1 — How I learn a new technology
 
-**On screen:** “How I learn a new technology: before AI and now”. Small agenda line: “1. How my learning changed · 2. RabbitMQ vs Kafka”.
+**On screen:** “How I learn a new technology / before AI and now”; on the right, the opening question “The last time you learned something new for work, where did you start?”; agenda “01 How my learning changed · 02 RabbitMQ vs Kafka”.
 
 **Stage cue:** Mở bằng câu hỏi, dừng 2–3 giây cho khán giả nghĩ; không cần ai trả lời. Không giới thiệu tính năng broker ở đây.
 
@@ -50,7 +50,7 @@ Then I'll apply that way of learning to RabbitMQ and Kafka, and share a few thin
 
 ### Slide 2 — Before AI: docs, tutorial, forum
 
-**On screen:** three boxes in a row, Docs → Tutorial → Stack Overflow, each with its cost underneath: “Overview + separate pages” · “Long, maybe outdated, more than I need” · “Post a question and wait”.
+**On screen:** three boxes in a row, Docs → Tutorial → Stack Overflow, each with a small drawing (scattered pages, a long step list with a missing step, an unanswered question) and its cost: “Overview + separate pages” · “Long, maybe outdated, more than I need” · “Post a question and wait”. One click per box, a fourth for “Every hour of practice came with searching and waiting.”
 
 **Stage cue:** Kể như chuyện của chính mình, không đọc ba box. Nếu khán giả đông, hỏi nhanh: “Ai từng mất cả buổi vì một bước thiếu trong tutorial?”
 
@@ -66,7 +66,7 @@ Each of these steps works. But together, every hour of hands-on practice came wi
 
 ### Slide 3 — Now: the same three steps
 
-**On screen:** the same three boxes, new text: “Official site, or an AI summary I keep locally” · “A tutorial for my stack: PHP + Docker, one question per demo” · “Debug with AI, in my own context”. Footnote: “llms.txt: Stripe, Cloudflare, Next.js… · not yet: RabbitMQ, Kafka → Context7”.
+**On screen:** the same three boxes, new text: “Official site, or an AI summary I keep locally” · “A tutorial for my stack: PHP + Docker, one question per demo” · “Debug with AI, in my own context”. Each box strikes through its old cost from slide 2. Footnote: “llms.txt: Stripe, Cloudflare, Next.js… · not yet: RabbitMQ, Kafka → Context7”.
 
 **Stage cue:** Mỗi box một ví dụ thật. Ví dụ partition “0”: chỉ kể nếu bạn thật sự đã debug nó; nếu không, thay bằng một lỗi bạn đã gặp. Kiểm tra lại các URL `llms.txt` trước buổi nói.
 
@@ -82,7 +82,7 @@ Third, errors. Now I debug together with AI, in my own context. In one Kafka dem
 
 ### Slide 4 — The new trap: it runs, so I think I understand
 
-**On screen:** “Practice is cheap now.” Below it: “It runs ≠ I understand” · “Clear ≠ correct”.
+**On screen:** “Practice is cheap now.” A terminal lists the ten demos, each “✓ done”. Click 1 turns the checks into “?” and shows “It runs ≠ I understand”; click 2 “Clear ≠ correct”; click 3 the closing line.
 
 **Stage cue:** Dừng một nhịp sau “before I could explain it.” Chỉ hứa trước ví dụ delivery limit, không kể ở đây; để dành cho phần 2.
 
@@ -98,7 +98,7 @@ Before AI, the hard part was getting something to work. Now, the hard part is ma
 
 ### Slide 5 — The loop I use now
 
-**On screen:** Ask → Predict → Run → Explain, drawn as a loop.
+**On screen:** Ask → Predict → Run → Explain, one click each; a return arrow “change one thing, predict again” draws with Explain. Last click: “Notes in English + Vietnamese” and “Part 2 · RabbitMQ vs Kafka →”.
 
 **Stage cue:** Chỉ giới thiệu nhanh bốn bước; phần 2 áp dụng từng bước, slide cuối của cả talk mới tổng kết. Chuyển slide ngay sau câu cuối.
 

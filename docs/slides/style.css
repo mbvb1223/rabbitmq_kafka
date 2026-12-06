@@ -61,7 +61,7 @@ p { font-size:28px; line-height:1.4; }
 .pages i:nth-child(2) { transform:translateY(-10px) rotate(4deg); }
 .pages i:nth-child(3) { transform:translateY(8px) rotate(-5deg); }
 /* Dot centres sit on a 24px grid offset by 4px, so the gap at 120/52 covers exactly one dot. */
-.track { position:relative; background:radial-gradient(circle, #cfc7b8 5px, transparent 6px) 0 4px / 24px 24px; }
+.track { position:relative; width:288px; background:radial-gradient(circle, #cfc7b8 5px, transparent 6px) 0 4px / 24px 24px; }
 .track .gap { position:absolute; left:120px; top:52px; width:24px; height:24px; border:2px dashed var(--orange); border-radius:50%; background:var(--card); }
 .track .gap::after { content:"missing step?"; position:absolute; left:28px; top:-1px; padding:0 6px; white-space:nowrap; font-size:15px; font-style:normal; line-height:22px; color:var(--orange); background:var(--card); }
 .card.shown .gap { animation:pulse 1.6s .6s infinite; }
@@ -88,7 +88,7 @@ p { font-size:28px; line-height:1.4; }
 .terminal { padding-bottom:14px; border-radius:12px; background:var(--night); color:var(--text-on-night); box-shadow:0 18px 40px rgb(18 36 40 / .18); }
 .term-bar { display:flex; gap:7px; padding:12px 14px; margin-bottom:6px; border-bottom:1px solid var(--night-line); }
 .term-bar i { width:11px; height:11px; border-radius:50%; background:#3e5a5a; }
-.line { display:flex; gap:12px; align-items:baseline; padding:0 20px; font-size:17px; line-height:28px; }
+.line { display:flex; gap:12px; align-items:baseline; padding:0 20px; font-size:17px; line-height:26px; }
 .slide.active .line { animation:rise .4s var(--ease) both; animation-delay:calc(.45s + var(--i) * 90ms); }
 .line em { margin-left:auto; font-style:normal; color:var(--soft); }
 .line .ok,.line .q { width:14px; }
@@ -97,6 +97,7 @@ p { font-size:28px; line-height:1.4; }
 .line .q.shown { display:inline-block; animation:pop .35s var(--ease) both; animation-delay:calc(var(--i) * 50ms); }
 .line:has(.q.shown) .ok { display:none; }
 .claims { display:grid; gap:34px; }
+#s4 .summary { bottom:60px; }
 .claim { font-size:54px; line-height:1.1; font-weight:650; letter-spacing:-.04em; }
 .neq { color:var(--orange); }
 
