@@ -3,7 +3,7 @@ name: Deploy slides
 on:
   push:
     branches: [ "master" ]
-    paths: [ "docs/slides/**" ]
+    paths: [ "docs/slides/**", ".github/workflows/slides.yml" ]
   workflow_dispatch:
 
 permissions:
