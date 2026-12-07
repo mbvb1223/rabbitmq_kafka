@@ -2,115 +2,109 @@
 
 An English technical sharing talk, using RabbitMQ and Kafka as a learning case study.
 
-**Format:** two parts. Part 1, how my learning changed before AI and now: six slides, about 7.5 minutes. Part 2, applying it to RabbitMQ vs Kafka: about 9.5 minutes, with two short prerecorded clips. Then 3 minutes of Q&A. Durations are proposed, not confirmed. Audience: developers; no detailed broker knowledge required.
+**Format:** two parts. Part 1, how my learning changed before AI and now: five slides, about 7.5 minutes. Part 2, applying it to RabbitMQ vs Kafka: about 10.75 minutes, with a live run of demo 02. About 18 minutes against a 20-minute target, then 10 minutes of Q&A: 30 minutes in total. Durations are estimates until a timed rehearsal. Audience: developers; no detailed broker knowledge required.
 
-**Main idea:** AI helps build explanations and experiments. Predicting, running, and explaining the result helps turn them into understanding.
+**Main idea:** AI took over most of the searching and fixing. The hard part now is making sure I understand: ask, then run.
 
-**Status:** part 1 script drafted on 6 December 2026; part 2 is still draft material from the previous seven-slide version. The video clips have not been created or embedded. The timings are rehearsal targets, not measured delivery times. Verify the first-person details before presenting; the script does not imply that every demo in this repository was personally run.
+**Status:** part 1 script drafted on 6 December 2026. Part 2 drafted on 7 December 2026: slides 6–14 have a draft script, and slide 15 (GitHub) is final. The talk runs about 18 minutes of a 20-minute target, plus 10 minutes of Q&A, 30 in total. The timings are rehearsal targets, not measured delivery times. Verify the first-person details before presenting; the script does not imply that every demo in this repository was personally run.
 
-**Slide deck:** part 1 only (six slides, with build steps). Part 2 slides come later; the previous seven-slide deck is in git at `c327940`. [Open the offline HTML deck](slides/index.html) in a browser; its styles and scripts live in `slides/style.css` and `slides/app.js`. Use arrow keys or Space to navigate, **N** for notes, **F** for fullscreen, and **P** to print or save as PDF. **V** opens the video dialog: clip A on slide 3, clip B on slide 4, and a replay of clip B on slide 5. It does not start playback automatically. The slides already show the documented results; the video dialog says no clip is selected until you choose a local file.
+**Slide deck:** 15 slides, part 1 (1–5) and part 2 (6–15). The previous seven-slide deck is in git at `c327940`. [Open the offline HTML deck](slides/index.html) in a browser; its styles and scripts live in `slides/style.css` and `slides/app.js`. Use arrow keys or Space to navigate; the browser's print command saves it as PDF. Speaker notes live in this file, not the deck.
 
-**Before presenting:** on slide 3, press **V**, select **Choose local video**, select clip A, and click **Play**. Repeat on slide 4 for clip B. During the talk, press **V** and then **Play** at the stage cues below. The selected files stay on your computer and must be selected again if you reload or reopen the deck.
+**Live demo:** demo 02 runs live on slides 9–10; the commands are under [Live demo commands](#live-demo-commands-demo-02).
 
 ## Run of show
 
 | Part | Slide | Title | Time | Cumulative | What the audience should remember |
 |---|---|---|---:|---:|---|
 | 1 | 1 | How I learn a new technology | 1 min | 0:00–1:00 | Two parts: how learning changed, then RabbitMQ vs Kafka. |
-| 1 | 2 | Before AI: docs, tutorial, forum | 1.5 min | 1:00–2:30 | Every step had a cost: separate pages, long tutorials, slow help. |
-| 1 | 3 | Now: the same three steps | 2.5 min | 2:30–5:00 | AI changed each step: curated docs, a tutorial for my stack, debugging in context. |
-| 1 | 4 | The new trap | 1.25 min | 5:00–6:15 | Cheap practice brings a new trap: it runs ≠ I understand. |
-| 1 | 5 | The loop I use now | 0.75 min | 6:15–7:00 | Ask → Predict → Run → Explain. |
-| 1 | 6 | The hard part | 0.5 min | 7:00–7:30 | The hard part moved: from making it work to making sure I understand. |
-| 2 | 7 | Where it started | 1 min | 7:30–8:30 | Articles, and AI trained on them, can be outdated or one-sided, so I tested it myself. |
-| 2 | — | RabbitMQ vs Kafka examples | ~8.5 min | 8:30–17:00 | To define with the part 2 examples. |
-| — | — | Q&A | 3 min | 17:00–20:00 | Discuss the learning method or the demo's scope. |
+| 1 | 2 | Before AI: docs, tutorial, forum | 1.5 min | 1:00–2:30 | Most of the time went to searching, fixing, and getting it to run. |
+| 1 | 3 | Now: the same three steps | 3.5 min | 2:30–6:00 | AI changed each step: curated docs, a tutorial for my stack, debugging in context. The time saved goes to practice. Then “what could go wrong?”, about 1 min of answers. |
+| 1 | 4 | Two traps: ask, then run | 1 min | 6:00–7:00 | It runs ≠ I understand → ask. Clear ≠ correct → run. |
+| 1 | 5 | The hard part | 0.5 min | 7:00–7:30 | The hard part moved: from making it work to making sure I understand. |
+| 2 | 6 | Where it started | 1 min | 7:30–8:30 | Articles, and AI trained on them, can be outdated or one-sided, so I tested it myself. |
+| 2 | 7 | Queue vs log | 0.5 min | 8:30–9:00 | The rule we all learned: RabbitMQ is a queue, Kafka is a log. |
+| 2 | 8 | Then each borrowed from the other | 1 min | 9:00–10:00 | On paper, each broker now does both. Does that hold in practice, from PHP? |
+| 2 | 9 | 20 workers. 4 partitions. | 1.25 min | 10:00–11:15 | Predict first, then run demo 02 live on 4 partitions. |
+| 2 | 10 | 4 busy. 16 idle. | 1.75 min | 11:15–13:00 | RabbitMQ hands out jobs; Kafka hands out partitions (live: 20 partitions → 20 busy). |
+| 2 | 11 | Need more workers? | 1 min | 13:00–14:00 | RabbitMQ: add workers. Kafka: plan partitions up front (a topic change, only goes up). |
+| 2 | 12 | One slow job | 1.25 min | 14:00–15:15 | RabbitMQ routes around it but loses order; Kafka keeps order but everything behind it waits. |
+| 2 | 13 | A job fails | 1.25 min | 15:15–16:30 | RabbitMQ remembers the failure; Kafka only remembers a position. |
+| 2 | 14 | Replay since 10:00 | 1.25 min | 16:30–17:45 | A queue forgets; a log lets you go back. Kafka wins this one. |
+| 2 | 15 | The details are on GitHub | 0.5 min | 17:45–18:15 | AI helped me ask better questions; the experiments helped me decide what to believe. |
+| — | — | Buffer | ~1.75 min | 18:15–20:00 | Room for the live demo's waits. |
+| — | — | Q&A | 10 min | 20:00–30:00 | Discuss the learning method or the demo's scope. |
 
-Part 2 draft, old slide numbers: on slide 3, ask for a prediction, play clip A, then advance to slide 4 to explain the result. On slide 4, ask what to change, play clip B, then advance to slide 5. This keeps each answer hidden until after the audience has made a prediction. Use separate clips so clip A cannot reveal the second answer early.
+On slide 9, ask for a prediction, then run the 4-partition demo live and move to slide 10 to explain the result. On slide 10, ask what to change, run it again with 20 partitions, then click to reveal twenty partitions.
 
 ## Part 1 — How I learn: before AI and now
 
-Six slides, about 7.5 minutes: the same three learning steps (docs, tutorial, errors) before AI and now, the new trap cheap practice created, the loop, and one closing point, the hard part, that leads into part 2. The paragraphs below are proposed spoken English. Vietnamese stage cues are instructions for the presenter and are not spoken.
+Five slides, about 7.5 minutes: the same three learning steps (docs, tutorial, errors) before AI and now, a question to the audience, two new traps and the two habits for them (ask, then run), and one closing point, the hard part, that leads into part 2. The paragraphs below are proposed spoken English. Vietnamese stage cues are instructions for the presenter and are not spoken.
 
 ### Slide 1 — How I learn a new technology
 
-**On screen:** “How I learn a new technology / before AI and now”; on the right, the opening question “The last time you learned something new for work, where did you start?”; agenda “01 How my learning changed · 02 RabbitMQ vs Kafka”.
+**On screen:** eyebrow “Not what I learn, but how”; “How I learn a new technology / before AI and now”; agenda “01 How my learning changed · 02 RabbitMQ vs Kafka”.
 
-**Stage cue:** Mở bằng câu hỏi, dừng 2–3 giây cho khán giả nghĩ; không cần ai trả lời. Không giới thiệu tính năng broker ở đây.
+**Stage cue:** Vào thẳng chuyện học, không liệt kê đã học gì. Không giới thiệu tính năng broker ở đây.
 
 <!-- script-start -->
-Think about the last time you had to learn a new technology for work. Where did you start?
+I've had to learn a lot of new things for work: languages, frameworks, packages. The list doesn't matter. What matters is how I learn them, and that has changed a lot. So this talk has two parts.
 
-For me, the most recent one was message brokers. I work with PHP, and I wanted to understand RabbitMQ and Kafka well enough to choose between them, not just repeat a comparison table.
+First, I'll compare how I learned before AI with how I learn now: what got better, and two new traps I walked into.
 
-Along the way, I noticed that the way I learn has changed a lot in the last few years. So this talk has two parts.
-
-First, I'll compare how I learned before AI with how I learn now: what got better, and one new trap I walked into.
-
-Then I'll apply that way of learning to RabbitMQ and Kafka, and share a few things I learned about how these two brokers really differ.
+Then I'll apply that to the most recent thing I learned: message brokers. I work with PHP. I wanted to understand RabbitMQ and Kafka well enough to choose between them, not just repeat a comparison table. I'll share a few things I learned about how these two brokers really differ.
 <!-- script-end -->
 
 ### Slide 2 — Before AI: docs, tutorial, forum
 
-**On screen:** three boxes in a row, Docs → Tutorial → Stack Overflow, each with a small drawing (scattered pages, a long step list with a missing step, an unanswered question) and its cost: “Overview + separate pages” · “Long, maybe outdated, more than I need” · “Post a question and wait”. One click per box, a fourth for “Every hour of practice came with searching and waiting.”
+**On screen:** three boxes in a row, Docs → Tutorial → Errors, each with a small drawing (scattered pages, a long step list with a missing step, an unanswered question) and its cost: “Pieces, not how they fit” · “Long, maybe outdated, more than I need” · “Post a question and wait”. One click per box, a fourth for “Most of my time went to searching, fixing, and getting it to run.”
 
 **Stage cue:** Kể như chuyện của chính mình, không đọc ba box. Nếu khán giả đông, hỏi nhanh: “Ai từng mất cả buổi vì một bước thiếu trong tutorial?”
 
 <!-- script-start -->
 Before AI, I always started with the official documentation. Docs are good at two things: an overview, and a page for each feature. But each page explains one piece. What I needed was how the pieces fit together in an application like mine.
 
-So next came a tutorial. A tutorial connects the pieces, but it brings its own problems. It's long. It may be written for an older version, or skip a step the author thought was obvious, and then I'm stuck searching for what's missing. And it covers things I don't need right now, so I spend time on parts that don't answer my question.
+So next came a tutorial. It connects the pieces, but it's long. It may be written for an older version. It may skip a step the author thought was obvious, and then I'm stuck. And it covers things I don't need yet.
 
-Then something breaks, and this was the expensive part. When you're new to a technology, you don't yet have the knowledge or experience to read the error. So I searched Stack Overflow and forums. If nobody had hit the same problem, I posted a question and waited.
+Then something breaks, and this was the expensive part. When I'm new to a technology, I can't read the error yet. So I searched Stack Overflow and forums. If nobody had hit the same problem, I posted a question and waited.
 
-Each of these steps works. But together, every hour of hands-on practice came with a lot of searching and waiting.
+Each of these steps works. But most of my time went to searching, fixing, and just getting it to run.
 <!-- script-end -->
 
 ### Slide 3 — Now: the same three steps
 
-**On screen:** the same three boxes, new text: “Official site, or an AI summary I keep locally” · “A tutorial for my stack: PHP + Docker, one question per demo” · “Debug with AI, in my own context”. Each box strikes through its old cost from slide 2. Footnote: “llms.txt: Stripe, Cloudflare, Next.js… · not yet: RabbitMQ, Kafka → Context7”.
+**On screen:** the same three boxes, new text: “Official site, or an AI summary I keep locally” (chips llms.txt · Context7 · docs/01-source-summary.md) · “Built for my stack, one question per demo” (chips PHP · Docker · 10 demos × 2 brokers) · “Debug with AI, in my own context” (the `array_filter(['0','1','2'])` snippet). Each box strikes through its old cost from slide 2. Click 4: “Learning this way, what could go wrong?”
 
-**Stage cue:** Mỗi box một ví dụ thật. Ví dụ partition “0”: chỉ kể nếu bạn thật sự đã debug nó; nếu không, thay bằng một lỗi bạn đã gặp. Kiểm tra lại các URL `llms.txt` trước buổi nói.
+**Stage cue:** Mỗi box một ví dụ thật. Ví dụ partition “0” chỉ để minh hoạ ý “có bug, debug cùng AI”; không cần đi vào chi tiết. Câu “practicing more” chỉ nói, không có trên slide. Click 4 rồi hỏi, dừng chờ; mời 1–2 người trả lời, tối đa khoảng 1 phút, không thảo luận; slide 4 sẽ trả lời. Không ai nói thì đi tiếp.
 
 <!-- script-start -->
 Today I still go through the same three steps. Each one has changed.
 
-Docs first. I can still read the official site. But I can also ask AI to pull the important parts into a short document I keep locally, as Markdown or HTML, and learn from that curated version. Many documentation sites now help with this. Stripe, Cloudflare, and Next.js publish a file called llms.txt: an index of their docs, written for AI tools. RabbitMQ and Kafka don't have one yet, so I used Context7, a tool that gives the AI current documentation for a library. The first document in this project was a summary of the RabbitMQ-versus-Kafka page on the RabbitMQ website. And since RabbitMQ wrote that page, I also asked AI to check it for bias.
+Docs first. I still read the official site. But I also ask AI to pull the important parts into a short local document, and I learn from that. Stripe, Cloudflare, and Next.js publish a file called llms.txt: an index of their docs, written for AI tools. RabbitMQ and Kafka don't have one yet, so I used Context7, a tool that gives the AI current docs. My first document here was a summary of RabbitMQ's page comparing itself with Kafka.
 
-Second, the tutorial. Instead of a long, generic one, I asked AI to build a tutorial for me, in PHP and Docker, the stack I know best. It became ten small demos. Each one asks a single question and runs it on both brokers. And before running anything, I ask: what is this part doing, and why do I need to learn it? Knowing the purpose first turns a list of commands into a story I can follow.
+Second, the tutorial. Instead of a long, generic one, I asked AI to build a tutorial for me, in PHP and Docker, the stack I know best. It became ten small demos. Each one asks a single question and runs it on both brokers.
 
 Third, errors. Now I debug together with AI, in my own context. In one Kafka demo, a worker silently disappeared from the results. The cause was pure PHP: that worker owned partition “0”, and PHP treats the string “0” as false, so a filter dropped it. As a beginner, that could have cost me an afternoon. With AI, it was a short conversation.
+
+So the time I used to spend searching and fixing now goes to practicing more.
+
+With this new way of learning, what do you think could go wrong?
 <!-- script-end -->
 
-### Slide 4 — The new trap: it runs, so I think I understand
+### Slide 4 — Two traps: ask, then run
 
-**On screen:** “Practice is cheap now.” A terminal lists the ten demos, each “✓ done”. Click 1 turns the checks into “?” and shows “It runs ≠ I understand”; click 2 “Clear ≠ correct”.
+**On screen:** eyebrow “Two new traps”, title “Ask, then run”. Click 1: “It runs ≠ I understand” → **Ask**, “What is it doing? Why do I need it?”. Click 2: “Clear ≠ correct” → **Run**, “Test it myself. Trust the result.”
 
-**Stage cue:** Dừng một nhịp sau “before I could explain it.” Chỉ hứa trước ví dụ delivery limit, không kể ở đây; để dành cho phần 2.
+**Stage cue:** Nói nhanh; slide 3 đã nói thực hành giờ rẻ. Chỉ hai việc, Ask và Run, không đi vào chi tiết vòng lặp. Phần 2 làm mẫu ở case 1 (cho khán giả đoán trước khi chạy).
 
 <!-- script-start -->
-So practice became cheap. I had ten working demos much faster than I could have built them alone.
+For me, more practice came with two new traps.
 
-And that created a new problem. I could follow the commands, and the demos worked, but I couldn't always explain what they did or why the result mattered. A working demo made me feel I understood something before I could explain it.
+The first: it runs, so I think I understand. The demos worked, but I couldn't always explain what they did. So before running anything, I ask: what is this doing, and why do I need it? Knowing the purpose first turns a list of commands into a story I can follow.
 
-There's a second trap. AI explains things clearly and confidently, and a clear explanation is easy to believe. But clear is not the same as correct. In part two, I'll show you a setting where our first explanation was wrong, and only running it showed us.
+The second: AI explains things clearly and confidently, and a clear answer is easy to believe. But clear is not the same as correct. So I run it myself, and trust the result over the explanation.
 <!-- script-end -->
 
-### Slide 5 — The loop I use now
-
-**On screen:** Ask → Predict → Run → Explain, one click each; a return arrow “change one thing, predict again” draws with Explain. Last click: “Notes in English + Vietnamese”.
-
-**Stage cue:** Chỉ giới thiệu nhanh bốn bước; phần 2 áp dụng từng bước, slide cuối của cả talk mới tổng kết vòng lặp.
-
-<!-- script-start -->
-So I changed how I learn with AI. I use a simple loop.
-
-Ask one concrete question. Predict the result before running anything. Run the experiment and look for the evidence. Then explain the result in my own words. If I can't explain it, that's exactly where I need to dig.
-
-I also keep short notes in English and Vietnamese. English connects me to the documentation. Vietnamese checks that I really understood.
-<!-- script-end -->
-
-### Slide 6 — The hard part
+### Slide 5 — The hard part
 
 **On screen:** “The hard part”. “Before AI: Making it work” is visible; click 1 strikes it through and shows “Now: Making sure I understand”, then a small “Part 2 · RabbitMQ vs Kafka →”.
 
@@ -124,104 +118,176 @@ Before AI, the hard part was making something work. Now, the hard part is making
 That's what I tried to keep in mind while learning RabbitMQ and Kafka. Here's what I found.
 <!-- script-end -->
 
-## Part 2 — RabbitMQ vs Kafka (draft material, to rework)
+## Part 2 — RabbitMQ vs Kafka
 
-About 9.5 minutes. Slide 7 is built; the old slides after it come from the previous seven-slide version and keep its numbers, which the deck, the video plan, and the stage cues still use. Candidate examples: demo 02 (partitions cap the busy workers), demo 03 (delivery limit 3 means 4 deliveries), demo 10 (`acks=1` lost ~61,000 messages with 0 producer errors). Old slide 7 is the closing candidate for the whole talk. Read the code setting on slide 6 as “delivery limit of three”; there is no need to pronounce every symbol.
+About 10.75 minutes; with part 1 the talk runs about 18 minutes of a 20-minute target. Slides 6–14 have a draft script below. Old slide 7, the loop recap, kept further down for its prompt, is replaced by slide 15. Dropped on 7 December 2026: the demo 03 delivery-limit example (too small a detail) and “The answer” recap slide (the four cases answer slide 8's question themselves).
 
-### Slide 7 — Where it started
+### Outline
 
-**On screen:** dark slide, part label “Part 2 · RabbitMQ vs Kafka”. The quote “Most existing comparisons of these two systems were written years ago by someone who sells one of them.” with the last words highlighted, and the source `rabbitmq.com/docs/compare/kafka`. Click 1: “Ask AI to compare them, and it learns from those same articles: just as outdated, just as one-sided.” Click 2: “So I tested it myself.” with chips “10 demos · PHP · RabbitMQ 4.3 + Kafka 4.3”.
+- **6 · Where it started** (1 min). RabbitMQ's own comparison page says most comparisons were written “by someone who sells one of them”. AI learns from those articles, so I tested it myself: ten PHP demos on both brokers.
+- **7 · Queue vs log** (0.5 min). The rule most of us learned: RabbitMQ is a queue (ack a message, and it's gone), Kafka is a log (read it, and it stays; only the consumer's position moves).
+- **8 · Then each borrowed from the other** (1 min). RabbitMQ added streams, a log (3.9, 2021). Kafka added share groups, a queue on top of the log (GA in 4.2, 2026). On paper, each does both. The question for the rest of part 2: does that hold in practice, from PHP?
+- **9–10 · Case 1: scale the workers** (3 min, demo 02 live). Ask and run, with the audience predicting first: 20 PHP workers, 4 partitions, how many busy? I guessed 20; 4 were busy, and RabbitMQ used all 20. With 20 partitions, Kafka used all 20 too. RabbitMQ hands out jobs; Kafka hands out partitions.
+- **11 · Case 1: need more workers?** (1 min, demo 02). RabbitMQ: the dev starts more processes, no broker change, and can scale back down; the price is no order across workers. Kafka: a topic change first, often an ops task; partitions only go up (20 → 2 is refused); adding partitions moves keys, so per-key order can break during the switch. RabbitMQ: add workers. Kafka: plan partitions up front.
+- **12 · Case 2: one message takes long** (demo 06). Job 3 takes 8 s, the others 200 ms. RabbitMQ: the other worker takes everything else; the slow job only holds its own worker, and order across workers is lost. Kafka: jobs 5, 7, 9 sit behind job 3 in the same partition and finish at ~9 s; order per partition is kept. Line: keeping order and waiting are the same coin. Notes only: RabbitMQ's prefetch buffer can hold jobs behind a slow one too, and single active consumer brings back both order and the waiting.
+- **13 · Case 3: a job fails** (demos 03, 06). Job 3 throws every time. Worker crashes: RabbitMQ counts each failed delivery, a crash included, and after the limit (20 by default) dead-letters the job; Kafka restarts from the committed offset, which is job 3 again, forever, and everything behind it waits. Skip it: RabbitMQ parks it in the DLQ with the reason in `x-death`; Kafka commits past it, and nothing records that it failed. Line: RabbitMQ remembers the failure; Kafka only remembers a position. Getting the same on Kafka means building retry topics and a DLQ (demo 03). Caveat on screen: RabbitMQ needs `x-dead-letter-exchange`; without it the job is dropped after the limit. Notes only: share groups count deliveries and have an opt-in DLQ since 4.4 (October 2026), but no PHP client.
+- **14 · Case 4: replay since yesterday** (demo 07). A bug shipped at 10:00; fix it, then reprocess everything since then. RabbitMQ queue: acked means deleted, so there is nothing to replay; a stream replays by offset or time, but from PHP the app stores its own offset. Kafka: the broker keeps each group's offset; reset the group to a timestamp, or look it up in code with `offsetsForTimes()`. Both only within retention. Line: a queue forgets; a log lets you go back. Kafka wins this one. Ties back to slides 7–8: the log is what makes replay possible.
+- **15 · The details are on GitHub**. `github.com/mbvb1223/rabbitmq_kafka`: ten demos, the full comparison, notes in English and Vietnamese. Then Q&A.
+- **Q&A pocket, not a slide: from PHP, not yet.** The borrowed features would fix the weak spots in the cases, but not from PHP: Kafka share groups (cases 1–3) have no PHP client; a RabbitMQ stream (case 4) replays, but the app stores its offset. Pattern if asked: RabbitMQ knows each message, Kafka knows a position.
+- **Q&A pocket, not a slide: durability** (demo 10). Kafka `acks=1` with lagging followers lost 61,104 acknowledged messages and reported 0 errors; `acks=all` + `min.insync.replicas=2` lost 0; a RabbitMQ quorum queue lost 0. Use it for “Is RabbitMQ safer?”.
 
-**Stage cue:** Đọc chậm câu quote, nhấn vào “someone who sells one of them”. Bấm 1 khi nói “That made me think about AI”. Bấm 2 ở “So I…”.
+### Slide 6 — Where it started
+
+**On screen:** dark slide, part label “Part 2 · RabbitMQ vs Kafka”. The quote “Most existing comparisons of these two systems were written years ago by someone who sells one of them.” with the last words highlighted, and the source `rabbitmq.com/docs/compare/kafka`. Click 1: “AI learned from those same articles: just as outdated, just as one-sided.” Click 2: “So I tested it myself.” with chips “10 demos · PHP · RabbitMQ 4.3 + Kafka 4.3”.
+
+**Stage cue:** Đọc chậm câu quote, nhấn vào “someone who sells one of them”. Bấm 1 khi nói “That made me think about AI”: đây cũng là chỗ ý “Clear ≠ correct” của slide 4 quay lại (câu trả lời rõ ràng của AI dựa trên bài viết một chiều). Bấm 2 ở “So I…”.
 
 <!-- script-start -->
-This part started with one article: RabbitMQ's own page comparing itself with Kafka.
+This part started with that RabbitMQ page, the one comparing itself with Kafka.
 
-It says the old rule, RabbitMQ for queueing and Kafka for streaming, is now out of date on both sides. And one sentence stuck with me: "Most existing comparisons of these two systems were written years ago by someone who sells one of them."
+One sentence on that page stuck with me: "Most existing comparisons of these two systems were written years ago by someone who sells one of them."
 
-That made me think about AI. If I ask AI to compare RabbitMQ and Kafka, it learns from those same articles. So its answer can be just as outdated, and just as one-sided.
+That made me think about AI. It learned from those same articles. So its comparison can be just as outdated, and just as one-sided. Clear, but not always correct.
 
-So I didn't want to take the comparison from an article, or from AI. I wanted to see the difference myself, on my own stack. I turned the claims into ten small PHP demos and ran each one on both brokers.
-
-Here are the results that surprised me.
+So I didn't take the comparison from an article, or from AI. I tested it myself, on my own stack, with those ten demos.
 <!-- script-end -->
 
-### Old slide 3 — Twenty workers. Four partitions.
+### Slide 7 — Queue vs log
 
-**On screen:** 20 workers, 4 Kafka partitions, 200 jobs, 50 ms per job. Do not show worker assignment, elapsed times, or the answer.
+**On screen:** “Queue vs log”, two cards. RabbitMQ, “Queue”: jobs flowing into a worker, the front one fading out; “A message is a job. Ack it, and it's gone.” Kafka, “Log”: numbered cells that stay put while one consumer marker steps forward; “Read it, and it stays. Only the consumer's position moves.” No clicks.
 
-**Stage cue:** Đặt câu hỏi, dừng khoảng 5 giây. Cho phép trả lời bằng tay hoặc nói nhanh; không biến thành thảo luận. Vẫn ở slide 3, nhấn **V** rồi **Play** để phát clip A, khoảng 35–40 giây. Đóng hộp video rồi mới chuyển sang slide 4 để giải thích kết quả.
+**Stage cue:** Nói nhanh: khán giả đã biết queue và log, mỗi bên một câu là đủ.
 
 <!-- script-start -->
-Here is the setup. We have two hundred independent jobs. Each job waits for fifty milliseconds, simulating time spent waiting for I/O.
-
-We start twenty PHP workers. Each worker processes one job at a time. On Kafka, all the workers belong to one consumer group, and the topic has four partitions.
-
-Before we look at the result: how many of those twenty workers do you expect to be busy?
-
-Take a moment to choose your answer. Then watch the worker counts in the recording.
+The rule most of us learned is simple. RabbitMQ is a queue: a message is a job, and once it's acknowledged, it's gone. Kafka is a log: you read a message, it stays, and only your position moves.
 <!-- script-end -->
 
-### Old slide 4 — Four workers got the work
+### Slide 8 — Then each borrowed from the other
 
-**On screen:** Kafka: 4 busy, 16 idle, approximately 2.59 s. RabbitMQ: 20 busy, approximately 0.52 s. Label the measurements “Recorded demo results”.
+**On screen:** the same two cards as slide 7. Click 1: RabbitMQ becomes “Queue + log”, with “Streams · 3.9 · 2021” and the log animation from slide 7 (cells stay, one consumer marker steps forward); “A log inside RabbitMQ. Read it, and it stays.” Click 2: Kafka becomes “Log + queue”, with “Share groups · GA 4.2 · 2026”: three workers (w1–w3) take records from one partition, each record turns orange when taken and dark when acked; “Workers share one partition. Each record is acked on its own.” Click 3: “On paper, each does both.” Click 4: “In practice, from PHP?”
 
-**Stage cue:** Clip A đã được phát ở slide 3. Giải thích kết quả trên slide 4, chỉ vào số worker có việc và không có việc. Sau câu hỏi cuối “What could we change…?”, dừng cho khán giả đoán. Vẫn ở slide 4, nhấn **V** rồi **Play** để phát clip B, khoảng 25–35 giây; sau đó đóng hộp video và chuyển sang slide 5. Thời gian clip B đã nằm trong 2 phút của slide 4.
+**Stage cue:** Để animation chạy xong rồi mới nói câu kế. Câu hỏi ở click 4 dẫn vào bốn case; các case tự trả lời. Giới hạn của client PHP (share groups chưa có client PHP, offset của stream do app tự lưu) để dành cho Q&A.
 
 <!-- script-start -->
-Four Kafka workers got the work. Sixteen were idle.
+RabbitMQ's own page says this rule is out of date on both sides.
 
-The same workload took about two point six seconds on Kafka and about half a second on RabbitMQ in the recorded demo. On RabbitMQ, all twenty workers handled jobs.
+RabbitMQ added streams in 2021: a log inside RabbitMQ. You read a message, and it stays.
 
-The useful question is what caused that difference.
+Kafka went the other way. It added share groups, production-ready since version 4.2 this year. Several workers share one partition, and each record is acknowledged on its own, like a queue.
 
-In this Kafka consumer group, a partition is assigned to one consumer at a time. With four partitions, only four of our sequential workers had work to do. Starting more processes did not create more partitions.
-
-RabbitMQ handed individual jobs to the workers in this setup, with a prefetch limit configured.
-
-These are small simulated jobs. The measurements start after the workers are ready, so the Kafka group startup time is excluded. We are observing work assignment in this experiment.
-
-Now we have an explanation we can test. We already have twenty workers. What could we change to let more of them work?
+So on paper, each broker now does both. I wanted to know if that holds in practice, from my PHP code. So I tried four everyday cases.
 <!-- script-end -->
 
-### Old slide 5 — Twenty partitions, twenty busy workers
+### Slide 9 — 20 workers. 4 partitions.
 
-**On screen:** Kafka, same 20 workers and workload, 20 partitions → 20 busy → approximately 0.52 s. Small note: “This experiment: one sequential consumer per worker, in one group.”
+**On screen:** three cards, “200 · jobs × 50 ms of I/O”, “20 · PHP workers, one consumer group”, “4 · Kafka partitions”. Click 1: “How many workers are busy?” Do not show worker assignment, times, or the answer.
 
-**Stage cue:** Clip B đã được phát trước khi chuyển sang slide 5. Bây giờ giải thích kết quả và bài học; chỉ nhấn **V** rồi **Play** để phát lại nếu cần. Không trình bày thêm prefetch trap ở đây. Giữ trọng tâm vào việc đổi một điều kiện và kiểm tra giải thích.
+**Stage cue:** Đặt câu hỏi, dừng khoảng 5 giây; cho giơ tay hoặc nói nhanh, không thành thảo luận. Vẫn ở slide 9, chạy demo 02 trực tiếp: RabbitMQ 20 worker, rồi Kafka 4 partition. Xong mới chuyển sang slide 10.
 
 <!-- script-start -->
-We increase the topic to twenty partitions and repeat the experiment.
+First case: scaling workers.
 
-Now all twenty workers are busy. The recorded time is about half a second, matching the RabbitMQ result in this small test.
+I had two hundred jobs. Each one waits fifty milliseconds, like an HTTP call. I started twenty PHP workers. On Kafka, they're one consumer group, and the topic has four partitions.
 
-The explanation made a prediction, and changing the condition produced the result we expected. That gave me something I could explain: the number of workers was only one part of the setup. The way work was assigned mattered too.
-
-This applies to the consumer group and sequential worker model we are using here. Other processing models need their own explanation and experiment.
-
-Adding partitions also deserves thought in a real application, especially when keys and ordering matter. That is a useful next question for a longer session.
-
-For learning, this was the valuable part: AI helped create a test I could inspect. Predicting the result gave me a way to check whether I understood the explanation.
+Before I show you: how many of those twenty workers do you think got work?
 <!-- script-end -->
 
-### Old slide 6 — One assumption the experiment corrected
+### Slide 10 — 4 busy. 16 idle.
 
-**On screen:** `x-delivery-limit = 3`; “Expected: 3 deliveries”; “Observed: 4 deliveries”; “1 initial delivery + 3 retries”. Label the case “RabbitMQ quorum queue, demo 03”.
+**On screen:** two rows of 20 worker cells. Kafka, 4 partitions: four orange cells P0–P3, sixteen dashed “idle”, 2.59 s; “A partition goes to one worker.” RabbitMQ, 1 queue: all twenty filled, 0.52 s; “A job goes to the next free worker.” The cells pop in on arrival. Click 1: Kafka becomes 20 partitions, the idle cells fill with P4–P19, and 2.59 s becomes 0.52 s. Click 2: “RabbitMQ hands out jobs. Kafka hands out partitions.” Footnote: “Recorded in demo 02 · 200 jobs × 50 ms · RabbitMQ prefetch 10”.
 
-**Stage cue:** Đây là một ví dụ ngắn từ demo khác, không mở video thứ ba. Nói rõ đó là giả định trong phần chuẩn bị cần sửa, không đánh đồng mọi điểm hiệu chỉnh với một lỗi AI độc lập.
+**Stage cue:** Demo 4 partition đã chạy ở slide 9. Sau câu “What would you change…?”, dừng cho khán giả đoán, rồi chạy lại Kafka với 20 partition, xong mới bấm click 1. Chuyện chi phí khi scale (partition chỉ tăng, key bị dời): để dành cho slide 11.
 
 <!-- script-start -->
-There was another important part of learning with AI: checking the assumptions in the material we prepared.
+Four. Sixteen sat idle. I expected twenty.
 
-Here is a small example from the retry demo. We configured a RabbitMQ quorum queue with a delivery limit of three. An early assumption was that this meant three deliveries in total.
+On RabbitMQ, all twenty worked, and the jobs finished in half a second. Kafka took two point six seconds.
 
-The recorded demo showed four: the initial delivery, followed by three retries. The logs let us count each delivery and correct the explanation.
+In a consumer group, one partition goes to one worker. Four partitions, four busy workers. Starting more processes didn't change that.
 
-It is a small difference, but it matters when you are deciding how often a failing job should run. A clear sentence and a plausible configuration value are still things to check.
+So what would you change to let all twenty work?
 
-This changed the kind of follow-up question I wanted to ask. I wanted to know what the claim predicted, where the evidence would appear, and what result would tell us to change our explanation.
+Twenty partitions. Now all twenty are busy, and it takes half a second, the same as RabbitMQ.
 
-The project collected several corrected assumptions this way. For this talk, one example is enough. The habit I want to keep is to give an explanation a chance to fail a concrete test.
+That's the difference: RabbitMQ hands out jobs. Kafka hands out partitions.
+<!-- script-end -->
+
+### Slide 11 — Need more workers?
+
+**On screen:** two dark cards, each with one scaling knob (− / number / +). RabbitMQ, “Workers”, click 1: + is pressed and the count goes 4 → 8 (four worker boxes pop in), then − is pressed and it settles at 6; “Up or down, any time, by the dev”. Kafka, “Partitions”, click 2: + goes 4 → 8 (P4–P7 pop in), then − shakes, turns red, and an “only goes up” tag pops in; “A topic change, often by ops”. Click 3: “RabbitMQ: add workers. Kafka: plan partitions up front.”
+
+**Stage cue:** Một ý thôi: scale bằng cách vặn cái gì. Để animation chạy xong rồi mới nói câu kế. Thứ tự message và chuyện key bị dời chỉ nói nếu có người hỏi.
+
+<!-- script-start -->
+For a PHP team, this matters more than the half second.
+
+On RabbitMQ, the knob is workers. The developer turns it up or down, any time.
+
+On Kafka, the knob is partitions. Turning it is a topic change, often for ops. And it only goes up.
+
+So on RabbitMQ, we add workers. On Kafka, we plan partitions up front.
+<!-- script-end -->
+
+### Slide 12 — One slow job
+
+**On screen:** “10 jobs, 2 workers · job 3 takes 8 s, the rest 200 ms”, then two cards with worker lanes (not to scale). Click 1, RabbitMQ (1 queue, prefetch 1): A shows job 1, then job 3 as a dark bar that fills for ~2.4 s; meanwhile B pops in 2, 4, 5 … 10; “Only job 3 is late. Order is lost: …, 10, 3.” Click 2, Kafka (2 partitions, odd / even): A · P0 shows 1, the job 3 bar, then 5, 7, 9 in orange once the bar is full; B · P1 pops 2, 4, 6, 8, 10, then a dashed “idle”; “5, 7, 9 wait ~8 s behind it. Order is kept.” Click 3: “Keep the order, and you wait. Skip the wait, and you lose the order.”
+
+**Stage cue:** Để animation của mỗi thẻ chạy hết (khoảng 3 giây) rồi mới nói câu kết của thẻ đó. Prefetch và single active consumer chỉ nói nếu có người hỏi.
+
+<!-- script-start -->
+Second case: one job is slow. Ten jobs, two workers. Job three takes eight seconds; the rest take two hundred milliseconds.
+
+On RabbitMQ, worker A is stuck on job three, and worker B just takes everything else. Only job three is late. But it finishes last, so the order is gone.
+
+On Kafka, odd jobs go to partition zero and even jobs to partition one. Jobs five, seven and nine share job three's partition, so they wait eight seconds behind it. Worker B finishes its partition and sits idle; it can't help. But the order is kept.
+
+So: keep the order, and you wait. Skip the wait, and you lose the order.
+<!-- script-end -->
+
+### Slide 13 — A job fails
+
+**On screen:** “Job 3 throws every time”, then a 2×2 grid. Columns: “RabbitMQ · with x-dead-letter-exchange” and “Kafka · consumer group”. Each cell shows jobs 1–5. Click 1, row “Worker crashes · no ack, no commit”: RabbitMQ's job 3 counts ×1…×20 and stops, then moves into a DLQ box while 4 and 5 turn done; “Counts the failures, then stops.” Kafka's job 3 flashes, a ↻ spins and “restart #n” keeps climbing, 4 and 5 stay dashed; “Back to the same offset. Forever.” Click 2, row “Skip it · move on to job 4”: RabbitMQ's job 3 drops into the DLQ; “Parked in the DLQ, with the reason.” On Kafka, a “▲ commit” marker slides past job 3 and every cell turns done, job 3 included; “Still in the log. Nothing says it failed.” Click 3: “RabbitMQ remembers the failure. Kafka only remembers a position.” Footnote: “Quorum queue: delivery limit 20 by default; without a dead-letter exchange the job is dropped · demos 03, 06”.
+
+**Stage cue:** Ở click 2, chỉ vào ô job 3 bên Kafka lúc nó đổi sang màu “done” giống các ô khác: đó là điểm chính. Câu “you build retry topics and a DLQ yourself” nói miệng, không có trên slide. `reject` vs `nack` và DLQ của share groups chỉ nói nếu có người hỏi.
+
+<!-- script-start -->
+Third case: a job fails. Say job three throws every time.
+
+First, the worker just crashes on it. RabbitMQ counts every failure, and after the limit it moves the job to a dead-letter queue. Kafka restarts from the last committed offset, which is job three again. It crashes again, forever, and everything behind it in that partition waits.
+
+So you skip it instead. On RabbitMQ, the job lands in the dead-letter queue, with the reason. On Kafka, you commit past it. It's still in the log, but nothing says it failed. A week later, nobody knows which messages broke.
+
+RabbitMQ remembers the failure. Kafka only remembers a position. To get the same on Kafka, you build retry topics and a dead-letter queue yourself.
+<!-- script-end -->
+
+### Slide 14 — Replay since 10:00
+
+**On screen:** “A bug shipped yesterday at 10:00. Fix it, then reprocess everything since then.” Each timeline has 10 messages with a 10:00 flag before the 4th. Click 1, RabbitMQ: the “Queue” row's cells vanish one by one into dashed slots, “Acked = deleted. Nothing to replay.” Click 2: the “Stream” row's “▲ consumer” jumps back from now to 10:00, the cells after it turn orange (reprocessed), and an “offset: yours” chip pops in, “Replays from 10:00, but from PHP you store the offset.” Click 3, Kafka: the “Topic” row rewinds the same way, “The broker keeps the offset. Rewind it to 10:00.”, with `// stop the group, then` · `--reset-offsets --to-datetime …T10:00:00.000Z` · `// or a one-off read from PHP` · `offsetsForTimes() + assign()`. Click 4: “A queue forgets. A log lets you go back.” Footnote: “Both only within retention · demo 07”.
+
+**Stage cue:** Nối lại slide 7: queue thì ack xong là mất, log thì còn. Nói “Kafka wins this one” để giữ cân bằng sau ba case RabbitMQ thắng hoặc hoà. Chunk của RabbitMQ stream và việc php-rdkafka không có Admin API chỉ nói nếu có người hỏi.
+
+<!-- script-start -->
+Last case: a bug shipped yesterday at ten. We fix it, and now we need to reprocess everything since ten.
+
+On RabbitMQ, if those jobs went through a queue, they're gone: acknowledged means deleted. There's nothing to replay. With a stream, we could replay from ten. But from PHP, the app stores its own offset.
+
+On Kafka, nothing was deleted, and the broker keeps each group's offset. We stop the consumers, move the group back to ten, and start them again. Or, from PHP, we read everything since ten with offsetsForTimes, without touching the group.
+
+A queue forgets. A log lets you go back. Kafka wins this one.
+<!-- script-end -->
+
+### Slide 15 — The details are on GitHub
+
+**On screen:** eyebrow “Thank you”, “The details are on GitHub”, `github.com/mbvb1223/rabbitmq_kafka`, chips “10 demos × 2 brokers · full comparison table · notes in EN + VN · this deck”, “Questions?”. No clicks.
+
+**Stage cue:** Câu cuối nối lại Ask và Run của slide 4. Để slide này suốt Q&A.
+
+<!-- script-start -->
+Everything I skipped is in the repo. Each demo runs in Docker, with its own notes.
+
+AI helped me ask better questions. The experiments helped me decide what to believe.
+
+Thank you.
 <!-- script-end -->
 
 ### Old slide 7 — A learning loop I can reuse
@@ -230,7 +296,6 @@ The project collected several corrected assumptions this way. For this talk, one
 
 **Stage cue:** Đọc bốn bước chậm, mỗi bước nối với ví dụ vừa xem. Dừng sau câu kết rồi mời câu hỏi. Nếu đang quá giờ, bỏ đoạn “There is also…” và đi thẳng tới prompt.
 
-<!-- script-start -->
 The routine I want to take into my next learning project has four steps.
 
 First, ask one concrete question. In our example: what happens when I add more workers? A narrow question makes it easier to design a useful experiment and recognize its limits.
@@ -252,75 +317,38 @@ For me, this is the part of learning with AI worth repeating. I can ask for a le
 AI helped me ask better questions. The experiments helped me decide what to believe.
 
 Thank you. I would be happy to take questions.
-<!-- script-end -->
 
-## Video recording plan
+## Live demo commands (demo 02)
 
-**Readiness:** clip A and clip B are planned, not recorded. The displayed numbers above come from the repository's recorded demo results. Actual new timings will vary. After recording, use the values visible in the new clips consistently in the slides and script, or explicitly identify the older figures as prior measurements. Never edit a log to match a target time.
-
-**Total edited length:** 60–75 seconds across both clips. Record full runs first; cut waiting time for the presentation and label an edited wait if the cut could be mistaken for elapsed execution time. The benchmark's own time starts after worker readiness and excludes Kafka group settling.
-
-| Clip | Target length | Sequence | Ending frame |
-|---|---:|---|---|
-| A — four partitions | 35–40 s | Show the workload caption and RabbitMQ's 20-worker result; show Kafka configured with 4 partitions and the 20-worker run; cut the group-settle wait; hold the final per-worker table. | Kafka: 4 busy / 16 idle; RabbitMQ: 20 busy. Keep each run's actual elapsed time visible. |
-| B — twenty partitions | 25–35 s | Show the partition-change command and the topic now having 20 partitions; repeat the same 20-worker benchmark; cut settling; hold the final table. | Kafka: 20 busy. Keep the actual elapsed time visible. |
-
-Use a large terminal font and crop unrelated terminal content. Keep the captions in English. Record without narration or background music so the presenter can explain the result at their own pace. Export a still of each ending frame as a playback fallback. Do not let clip A include the 20-partition result.
-
-### Commands to record
-
-These commands are taken from [demo 02](../demo/02-scale-consumers/README.md) and the [shared setup](../demo/README.md#one-time-setup). They are a preparation guide; none were executed while preparing this talk document. The reset deletes and recreates this demo's `scale.jobs` resources and clears its consumer-group state. Use the local demo environment.
-
-**One-time setup — host terminal, repository root:**
+From [demo 02](../demo/02-scale-consumers/README.md) and the [shared setup](../demo/README.md#one-time-setup). The benchmark clock starts after the workers are ready, so Kafka's group settle (~7–18 s per run) is dead air, not part of the result. New timings will differ a little from the slides' 0.52 s and 2.59 s; the busy/idle counts are the point.
 
 ```bash
+# host (repo root), once: start the brokers and the php container
 docker compose up -d --build
 docker compose exec php composer install
-```
 
-**Before recording clip A — host terminal, repository root:**
-
-```bash
-# Restore the demo to a clean queue and a Kafka topic with four partitions.
+# host (repo root), before the talk: clean queue, topic scale.jobs back to 4 partitions
 demo/02-scale-consumers/reset.sh
 
-# Show the topic configuration for the recording.
-demo/bin/kafka kafka-topics --describe --topic scale.jobs
-
-# Open a shell in the PHP container; its working directory is /demo.
+# host (repo root): open the php container shell (starts in /demo)
 docker compose exec php sh
 ```
 
-**Record clip A — inside that PHP container shell, `/demo`:**
-
 ```bash
-# Twenty RabbitMQ workers; default prefetch is 10.
+# php container (/demo), slide 9: 20 RabbitMQ workers (prefetch 10), then 20 Kafka workers on 4 partitions
 php 02-scale-consumers/rabbitmq/bench.php 20
-
-# Twenty Kafka workers; the topic still has four partitions.
 02-scale-consumers/kafka/run bench.php 20
 ```
 
-Each benchmark publishes 200 jobs that call `usleep(50_000)` and reports jobs per worker, busy/idle counts, and wall time. The delay simulates waiting for I/O; this is not a CPU throughput benchmark. Wait for the complete final table before stopping the recording.
-
-**Record clip B — second host terminal, repository root:**
-
 ```bash
-# Change only the topic's partition count for the next run.
+# host (repo root), slide 10: grow the topic to 20 partitions
 demo/bin/kafka kafka-topics --alter --topic scale.jobs --partitions 20
 
-# Show the new count.
-demo/bin/kafka kafka-topics --describe --topic scale.jobs
-```
-
-**Then return to the PHP container shell, `/demo`:**
-
-```bash
-# Same twenty workers and same workload; now twenty partitions.
+# php container (/demo): same 20 workers, now 20 partitions
 02-scale-consumers/kafka/run bench.php 20
 ```
 
-Do not reset between clips A and B. For another complete take, run `demo/02-scale-consumers/reset.sh` from the host first; this restores four partitions. If a run is interrupted, check for leftover consumer-group members before the next take using the troubleshooting instructions in [demo 02](../demo/02-scale-consumers/README.md#gotchas-hit-while-building-this).
+If a run is interrupted, check for leftover consumer-group members first ([demo 02 gotchas](../demo/02-scale-consumers/README.md#gotchas-hit-while-building-this)).
 
 ## Scope and evidence for rehearsal
 
@@ -328,22 +356,26 @@ Keep the main delivery simple. Use this table to prepare accurate answers and ch
 
 | Statement used in the talk | Evidence | Scope to preserve |
 |---|---|---|
-| “Most existing comparisons… by someone who sells one of them”; the old rule is “out of date on both sides”. | Quoted from [rabbitmq.com/docs/compare/kafka](https://www.rabbitmq.com/docs/compare/kafka), checked 6 December 2026; summary in [01-source-summary.md](01-source-summary.md). | Quote verbatim; the page may be edited later, so re-check before presenting. |
+| “Most existing comparisons… by someone who sells one of them”; the page says the old rule no longer holds on either side (paraphrased on slide 8). | Quoted from [rabbitmq.com/docs/compare/kafka](https://www.rabbitmq.com/docs/compare/kafka), checked 6 December 2026; summary in [01-source-summary.md](01-source-summary.md). Re-checked 7 December 2026 through Context7's index of the page; the live page sits behind a Cloudflare browser check, so open it in a browser before presenting. | Quote verbatim; the page may be edited later, so re-check before presenting. |
+| Slide 8: RabbitMQ streams since 3.9 (2021); Kafka share groups production-ready since 4.2 (February 2026). | [Convergence research](news/05-convergence-share-groups-vs-streams.md) (status row and timeline); [Kafka news](news/02-kafka-news.md). | Share groups: early access in 4.0, preview in 4.1, GA in 4.2.0 (2026-02-17); members take records from the same partition and ack each one, while the records stay until retention. RabbitMQ streams have no competing consumers; RabbitMQ says they complement queues rather than replace them. |
+| From PHP: share groups have no client; the app stores a RabbitMQ stream's offset. | [Demo 99 §5](../demo/99-final/README.md#5-it-depends-on-the-client-not-only-the-broker); demos 07 and 08. | php-rdkafka has no share-consumer binding (librdkafka's is Preview); php-amqplib speaks AMQP 0-9-1 only. Confluent targets non-Java clients for H2 2026, so re-check before presenting. Re-checked 7 December 2026: php-rdkafka issue #616 “Add share consumers” is still open with no comments; the librdkafka 2.16.0 notes don't mention share consumers. |
 | Before AI: docs → tutorial → Stack Overflow, with the costs on slide 2. | The presenter's own account, 6 December 2026. | Personal experience; keep it first-person. |
-| Stripe, Cloudflare, and Next.js publish `llms.txt`; RabbitMQ and Kafka don't. | Checked 6 December 2026: `docs.stripe.com/llms.txt`, `developers.cloudflare.com/llms.txt`, `nextjs.org/docs/llms.txt` returned 200; `rabbitmq.com/llms.txt` and `kafka.apache.org/llms.txt` returned 404. Standard: [llmstxt.org](https://llmstxt.org). | Sites change; re-check before presenting. |
+| Stripe, Cloudflare, and Next.js publish `llms.txt`; RabbitMQ and Kafka don't. | Checked 6 and re-checked 7 December 2026, same result: `docs.stripe.com/llms.txt`, `developers.cloudflare.com/llms.txt`, `nextjs.org/docs/llms.txt` returned 200; `rabbitmq.com/llms.txt` and `kafka.apache.org/llms.txt` returned 404. Standard: [llmstxt.org](https://llmstxt.org). | Sites change; re-check before presenting. |
 | Context7 gives the AI current RabbitMQ and Kafka docs. | Context7 indexes `/websites/rabbitmq` and `/apache/kafka`, checked 6 December 2026. | Describe it as one tool used in this project, not the only option. |
-| The first document summarized RabbitMQ's comparison page, then checked it for bias. | [01-source-summary.md](01-source-summary.md), [02-related-research.md](02-related-research.md). | The bias audit covers that one vendor page. |
-| A worker owning partition “0” vanished because PHP treats `"0"` as false. | [Demo 02 gotchas](../demo/02-scale-consumers/README.md#gotchas-hit-while-building-this). | Hit while building the demos. Tell it first-person only if the presenter debugged it; otherwise swap in a bug they did. |
+| The first document summarized RabbitMQ's comparison page. | [01-source-summary.md](01-source-summary.md), [02-related-research.md](02-related-research.md). | The bias audit covers that one vendor page. |
+| A worker owning partition “0” vanished because PHP treats `"0"` as false. | [Demo 02 gotchas](../demo/02-scale-consumers/README.md#gotchas-hit-while-building-this). | Hit while building the demos; used only to show debugging with AI, without details. |
 | The learning material includes ten demos; commands sometimes needed more explanation. | The earlier talk draft recorded the demo-03 learning difficulty on 20 October and purpose-first requests on 16 November; [demo index](../demo/README.md). | First-person narration is proposed wording. Confirm which experiences the presenter wants to describe; do not imply all ten demos were personally executed. |
 | RabbitMQ: 20 busy, approximately 0.52 s. Kafka with four partitions: 4 busy, 16 idle, approximately 2.59 s. | [Demo 02, RabbitMQ Act 1 and Kafka Act 1](../demo/02-scale-consumers/README.md); [bilingual notes](../demo/02-scale-consumers/NOTES.md). | 200 independent jobs with 50 ms simulated I/O wait; one sequential consumer per PHP worker; one Kafka consumer group; RabbitMQ prefetch 10. Recorded demo environment: RabbitMQ 4.3.6 and Kafka 4.3.1. |
 | Kafka with twenty partitions: 20 busy, approximately 0.52 s. | [Demo 02, Kafka Act 2](../demo/02-scale-consumers/README.md#act-2-add-partitions). | Same workload and worker count. A measured result under this setup, not a universal performance comparison. |
+| Slide 11: RabbitMQ scales by starting processes; Kafka partitions only go up, and growing them moves keys. | [Demo 02, Kafka Act 2](../demo/02-scale-consumers/README.md#act-2-add-partitions) (the refused `--partitions 2` error, key remapping) and its Compare table. | “Often an ops task” depends on the team: it is true where topics are managed by ops or infrastructure code. Growing works online; per-key order breaks only for keyed messages during the switch. RabbitMQ competing consumers keep no order across workers. |
+| Slide 12: RabbitMQ, prefetch 1: only job 3 is late (8.2 s), B finishes the rest by 1.6 s, order lost. Kafka: 5, 7, 9 finish at 8.9–9.3 s behind job 3; B is idle after 1.5 s; order per partition kept. | [Demo 06](../demo/06-head-of-line/README.md), RabbitMQ Act 1 and Kafka Act 1; [notes](../demo/06-head-of-line/NOTES.md). | Two workers, 10 jobs, odd/even keys on 2 partitions. With RabbitMQ prefetch 10, 5, 7, 9 wait behind job 3 too (RabbitMQ Act 2). The lane animation is not to scale. |
+| Slide 13: a worker crash counts toward the RabbitMQ delivery limit (20 by default), then the job is dead-lettered; a Kafka worker that crashes without committing restarts on the same offset forever; committing past a failed record leaves no trace of the failure. | [RabbitMQ quorum queues](https://www.rabbitmq.com/docs/quorum-queues): since 4.3 the delivery count rises on `reject` and on channel/session termination with unacked messages, not on `nack`; default limit 20 since 4.0; checked 7 December 2026 via Context7. [Demo 06](../demo/06-head-of-line/README.md) Kafka Act 2 (poison loop) and Compare; [demo 03](../demo/03-retry-dlq/README.md) (“commits past it and loses it”). Share-group DLQ: [Kafka 4.4.0 release](https://kafka.apache.org/blog/2026/10/22/apache-kafka-4.4.0-release-announcement/) (KIP-1191, off by default), checked 7 December 2026. | Without `x-dead-letter-exchange`, RabbitMQ drops the job after the limit. The skipped Kafka record stays in the log until retention; only the failure isn't recorded. Kafka share groups count deliveries (default limit 5) and have an opt-in DLQ since 4.4 (released 22 October 2026), without a PHP client. |
+| Slide 14: a RabbitMQ queue has nothing to replay once acked; a RabbitMQ stream replays by time, but from PHP the app stores its offset; Kafka keeps the group offset on the broker and resets it to a time. | [Demo 07](../demo/07-replay/README.md), RabbitMQ Acts 1–2 and Kafka Acts 1–3, and its Compare table; [notes](../demo/07-replay/NOTES.md). | Replay only within retention on both. A RabbitMQ stream starts at the chunk containing the time (a few older messages); Kafka is exact per message. An external group reset needs every consumer stopped; php-rdkafka has no Admin API, so it goes through the CLI or kafka-ui, while `offsetsForTimes()` + `assign()` works from PHP. |
 | Kafka group settling is excluded from the displayed wall time. | [Demo 02 setup](../demo/02-scale-consumers/README.md#setup). | The clock starts when jobs are published after workers are ready. Do not describe 0.52 s as end-to-end process startup time. |
-| Delivery limit 3 produced four deliveries. | [Demo 03, retry log](../demo/03-retry-dlq/README.md#act-1-retry-with-backoff-then-dead-letter); [notes](../demo/03-retry-dlq/NOTES.md). | RabbitMQ quorum queue and `reject(requeue)` in this demo: one initial delivery plus three retries. Count the four worker log lines; the final death header is separate. |
-| Experiments corrected assumptions in the proposal. | [Recorded corrections](../demo/99-final/README.md#4-what-the-demos-proved-wrong-in-the-proposal). | The list includes wrong claims, missing conditions, and implementation changes. Avoid presenting all six rows as six equivalent AI errors. |
 
 The partition limit here concerns active consumers in one consumer group under the sequential worker model used by the demo. It is not a blanket limit on every Kafka application: other group types and application-level processing models require separate analysis. The demo also does not establish that RabbitMQ scales without limit or preserves processing order across competing workers.
 
-## Optional material — outside the seven-slide deck
+## Optional material — outside the main deck
 
 ### A 15-second aside, only if it fits naturally
 
@@ -361,7 +393,7 @@ Keep [the durability demo](../demo/10-durability/README.md) as reading material 
 
 The recorded sequence is interesting: ordinary leader kills lost no messages in five runs; deliberately pausing followers for three seconds before killing the leader exposed loss with `acks=1`, while the producer reported zero failures. A run using `acks=all` with `min.insync.replicas=2` recorded zero loss under that scenario. In this brief stall, the ISR did not shrink; `acks=all` is the change responsible for waiting for the followers, while the separate reduced-replica act demonstrates the role of `min.insync.replicas`.
 
-Its learning question is: “What failure did our successful test actually cover?” This needs additional setup and explanation, so it is not part of the 14-minute main talk. Do not describe `acks=1` as the demo client's default or use a process kill as evidence of correlated machine power loss.
+Its learning question is: “What failure did our successful test actually cover?” It is a Q&A pocket for “Is RabbitMQ safer?”; tell it first-person only after running it yourself. Do not describe `acks=1` as the demo client's default or use a process kill as evidence of correlated machine power loss.
 
 ### Q&A prompts
 
@@ -372,15 +404,5 @@ Its learning question is: “What failure did our successful test actually cover
 
 ## Preparation checklist
 
-- [ ] Confirm the audience and the 14-minute talk plus 3-minute Q&A allocation.
-- [ ] Review the proposed first-person narration and keep only experiences you can personally describe.
-- [ ] Run and record demo 02 clips A and B; check worker counts and actual timing values.
-- [ ] Make two separate video files, 60–75 seconds combined; export final-frame stills.
-- [ ] On slide 3, press **V**, choose the local clip A, and click **Play**; repeat on slide 4 for clip B. Select the files again after reloading or reopening the deck.
-- [ ] Align displayed numbers, script, and recordings; retain the workload and timing scope.
-- [ ] Check slide 3 asks for a prediction before clip A; slide 4 asks what to change before clip B. Clip A must reveal no 20-partition result.
-- [ ] Revisit the demo-03 log so you can explain the initial delivery and three retries.
-- [ ] Rehearse aloud in English with the clips and a timer; count pauses and slide changes.
-- [ ] If short on time, remove the optional aside and shorten slide 7; preserve both result reveals.
-- [ ] Test playback offline on the presentation machine and keep the stills ready.
-- [ ] Share the HTML deck and this Markdown as the detailed companion; send the video files separately when available.
+- [ ] Time a full rehearsal with the live demo; if it runs past 20 minutes, shorten slides 11–14 first.
+- [ ] Before the talk, run `demo/02-scale-consumers/reset.sh` and check port 5672 is free (see [demo 99 §6](../demo/99-final/README.md#6-before-going-on-stage)).

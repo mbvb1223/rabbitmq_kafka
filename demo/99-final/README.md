@@ -80,6 +80,8 @@ A comparison is broker + protocol + client library. Several "RabbitMQ can't" / "
 | Survive the death of the node you're connected to | the other nodes take over (quorum queue ~1 s) | php-amqplib doesn't reconnect: the publisher dies with its node; connect to another node and write your own reconnect + resend-unconfirmed loop. librdkafka fails over by itself | RabbitMQ Java / .NET clients have automatic connection recovery | 10 |
 | KIP-848 consumer groups | Kafka 4.0+ | works only if the image's librdkafka is ≥ 2.12: `php:8.4-cli` (Debian trixie) ships 2.8.0, Alpine 3.24 ships 2.14.1 | Java client 4.0+ | 02 |
 | Many workers | | no threads: fork with `pcntl`, one connection per process; librdkafka's threads don't survive `pcntl_fork()` | threads in one process | 02 |
+| Same key → same partition from every language | no: the producer picks the partition, the broker only stores it | librdkafka defaults to `partitioner=consistent_random` (CRC32), so a PHP and a Java producer put the same key on different partitions and per-key order breaks. Set `partitioner=murmur2_random` | Java default is murmur2 | — |
+| Producer keeps per-partition order on retry | idempotent producer (sequence numbers per partition) | librdkafka defaults to `enable.idempotence=false` with unlimited retries and up to 1M in-flight requests, so a retried message can land after a later one. Set `enable.idempotence=true` | Java default is `true` since Kafka 3.0 | — |
 | Install | | php-amqplib: pure PHP. php-rdkafka: C extension + librdkafka in every image | | 01 |
 
 ## 6. Before going on stage
