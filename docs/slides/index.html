@@ -230,15 +230,15 @@ Sources: docs/news/05-convergence-share-groups-vs-streams.md, docs/news/02-kafka
         <h2 class="anim" style="--d:.1s">20 workers. 4 partitions.</h2>
         <span class="part">Part 2 · RabbitMQ vs Kafka</span>
         <div class="setup anim" style="--d:.25s">
-          <div><b>200</b><span>jobs × 50 ms of I/O</span></div>
+          <div><b>200</b><span>jobs</span></div>
           <div><b>20</b><span>PHP workers · Kafka: one group</span></div>
           <div><b>4</b><span>Kafka partitions</span></div>
         </div>
-        <p class="predict" data-step="1">How many workers are <span class="accent">busy?</span></p>
+        <p class="predict" data-step="1">Which one <span class="accent">finishes first?</span></p>
         <span class="page"></span>
-        <aside class="notes-source">10:00–11:15. First case: scaling workers. 200 jobs, each waits 50 ms like an HTTP call; 20 PHP workers; on Kafka one consumer group, 4 partitions.
+        <aside class="notes-source">10:00–11:15. First case: scaling workers. 200 jobs (each a 50 ms wait; don't say it, the number only distracts); 20 PHP workers; on Kafka one consumer group, 4 partitions.
 
-Click 1: the question. Pause ~5 s for guesses.
+Click 1: the question. Pause ~5 s for guesses; most will say Kafka.
 Then run demo 02 live: RabbitMQ with 20 workers, then Kafka on 4 partitions. The answer is on the next slide.</aside>
       </section>
 
@@ -250,23 +250,23 @@ Then run demo 02 live: RabbitMQ with 20 workers, then Kafka on 4 partitions. The
           <div class="row kafka">
             <p class="who"><b>Kafka</b><span class="swap"><span class="v4">4 partitions</span><span class="v20" data-step="1">20 partitions</span></span></p>
             <div class="cells" aria-label="Kafka workers"><i class="busy" style="--i:0">P0</i><i class="busy" style="--i:1">P1</i><i class="busy" style="--i:2">P2</i><i class="busy" style="--i:3">P3</i><i class="idle" style="--i:4" data-p="P4"></i><i class="idle" style="--i:5" data-p="P5"></i><i class="idle" style="--i:6" data-p="P6"></i><i class="idle" style="--i:7" data-p="P7"></i><i class="idle" style="--i:8" data-p="P8"></i><i class="idle" style="--i:9" data-p="P9"></i><i class="idle" style="--i:10" data-p="P10"></i><i class="idle" style="--i:11" data-p="P11"></i><i class="idle" style="--i:12" data-p="P12"></i><i class="idle" style="--i:13" data-p="P13"></i><i class="idle" style="--i:14" data-p="P14"></i><i class="idle" style="--i:15" data-p="P15"></i><i class="idle" style="--i:16" data-p="P16"></i><i class="idle" style="--i:17" data-p="P17"></i><i class="idle" style="--i:18" data-p="P18"></i><i class="idle" style="--i:19" data-p="P19"></i></div>
-            <p class="time swap"><span class="v4">2.59 s</span><span class="v20" data-step="1">0.52 s</span></p>
+            <p class="time swap"><span class="v4">2.5 s</span><span class="v20" data-step="1">0.5 s</span></p>
             <p class="how">A partition goes to one worker.</p>
           </div>
           <div class="row rabbit">
             <p class="who"><b>RabbitMQ</b><span>1 queue</span></p>
             <div class="cells" aria-label="RabbitMQ workers"><i class="busy" style="--i:0"></i><i class="busy" style="--i:1"></i><i class="busy" style="--i:2"></i><i class="busy" style="--i:3"></i><i class="busy" style="--i:4"></i><i class="busy" style="--i:5"></i><i class="busy" style="--i:6"></i><i class="busy" style="--i:7"></i><i class="busy" style="--i:8"></i><i class="busy" style="--i:9"></i><i class="busy" style="--i:10"></i><i class="busy" style="--i:11"></i><i class="busy" style="--i:12"></i><i class="busy" style="--i:13"></i><i class="busy" style="--i:14"></i><i class="busy" style="--i:15"></i><i class="busy" style="--i:16"></i><i class="busy" style="--i:17"></i><i class="busy" style="--i:18"></i><i class="busy" style="--i:19"></i></div>
-            <p class="time">0.52 s</p>
+            <p class="time">0.5 s</p>
             <p class="how">A job goes to the next free worker.</p>
           </div>
         </div>
         <p class="summary" data-step="2">RabbitMQ hands out jobs. <span class="accent">Kafka hands out partitions.</span></p>
         <p class="footnote">Recorded in demo 02 · 200 jobs × 50 ms · RabbitMQ prefetch 10</p>
         <span class="page"></span>
-        <aside class="notes-source">11:15–13:00. "Four. Sixteen sat idle. I expected twenty." RabbitMQ: all twenty worked, 0.52 s. Kafka: 2.59 s.
+        <aside class="notes-source">11:15–13:00. Times first: RabbitMQ 0.5 s, Kafka 2.5 s (measured 0.52 / 2.59; 200 × 50 ms ÷ 20 or ÷ 4 workers). "Kafka isn't slow. Only four of the twenty got work."
 In a consumer group, one partition goes to one worker. Starting more processes didn't change that.
 
-Ask: "What would you change so all twenty work?" Live: alter the topic to 20 partitions and run Kafka again, then click 1: 20 partitions, the idle cells light up, 0.52 s.
+Ask: "What would you change so all twenty work?" Live: alter the topic to 20 partitions and run Kafka again, then click 1: 20 partitions, the idle cells light up, 0.5 s.
 Click 2: the difference in one line.
 
 Next slide: what it costs to scale each one. This cap is what share groups (slide 8) remove, but they have no PHP client: Q&A material.
@@ -295,7 +295,7 @@ Times exclude Kafka's group settle: the clock starts once the workers are ready.
               <span class="nope">only goes up</span>
             </div>
             <div class="grow parts" data-step="2" aria-hidden="true"><i>P0</i><i>P1</i><i>P2</i><i>P3</i><i class="add" style="--t:.8s">P4</i><i class="add" style="--t:.98s">P5</i><i class="add" style="--t:1.16s">P6</i><i class="add" style="--t:1.34s">P7</i></div>
-            <p class="note no" data-step="2">A topic change, often by ops</p>
+            <p class="note no" data-step="2">A topic change, often by ops<br>Keys move: order can break</p>
           </article>
         </div>
         <p class="summary" data-step="3">RabbitMQ: add workers. <span class="accent">Kafka: plan partitions up front.</span></p>
@@ -303,10 +303,10 @@ Times exclude Kafka's group settle: the clock starts once the workers are ready.
         <aside class="notes-source">13:00–14:00. One idea: what you turn to scale. For a PHP team, this matters more than the half second.
 
 Click 1, RabbitMQ: the knob is workers. It goes up 4, then down 2: the dev does it, any time.
-Click 2, Kafka: the knob is partitions. Plus works, but it's a topic change, often for ops. Minus is refused: partitions only go up.
+Click 2, Kafka: the knob is partitions. Plus works, but it's a topic change, often for ops. Minus is refused: partitions only go up. Keys move to new partitions (the client computes hash(key) % count), so per-key order can break.
 Click 3: the line.
 
-If asked: RabbitMQ's price is no order across workers. Adding Kafka partitions moves keys (hash(key) % count), so per-key order can break; going from 20 to 2 is refused ("2 would not be an increase", demo 02). The cap buys per-key ordering. Source: demo/02-scale-consumers/README.md, Kafka Act 2 and Compare.</aside>
+If asked: RabbitMQ's price is no order across workers. Going from 20 to 2 is refused ("2 would not be an increase", demo 02). The cap buys per-key ordering. Source: demo/02-scale-consumers/README.md, Kafka Act 2 and Compare.</aside>
       </section>
 
       <section id="s12" class="slide" aria-label="Slide 12: One slow job">

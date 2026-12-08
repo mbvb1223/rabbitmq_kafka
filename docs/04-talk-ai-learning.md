@@ -180,28 +180,28 @@ So on paper, each broker now does both. I wanted to know if that holds in practi
 
 ### Slide 9 — 20 workers. 4 partitions.
 
-**On screen:** three cards, “200 · jobs × 50 ms of I/O”, “20 · PHP workers, one consumer group”, “4 · Kafka partitions”. Click 1: “How many workers are busy?” Do not show worker assignment, times, or the answer.
+**On screen:** three cards, “200 · jobs”, “20 · PHP workers, one consumer group”, “4 · Kafka partitions”. Click 1: “Which one finishes first?” Do not show worker assignment, times, or the answer.
 
 **Stage cue:** Đặt câu hỏi, dừng khoảng 5 giây; cho giơ tay hoặc nói nhanh, không thành thảo luận. Vẫn ở slide 9, chạy demo 02 trực tiếp: RabbitMQ 20 worker, rồi Kafka 4 partition. Xong mới chuyển sang slide 10.
 
 <!-- script-start -->
 First case: scaling workers.
 
-I had two hundred jobs. Each one waits fifty milliseconds, like an HTTP call. I started twenty PHP workers. On Kafka, they're one consumer group, and the topic has four partitions.
+I had two hundred jobs. I started twenty PHP workers on each broker. On Kafka, they're one consumer group, and the topic has four partitions.
 
-Before I show you: how many of those twenty workers do you think got work?
+Same jobs, same workers. Which one finishes first?
 <!-- script-end -->
 
 ### Slide 10 — 4 busy. 16 idle.
 
-**On screen:** two rows of 20 worker cells. Kafka, 4 partitions: four orange cells P0–P3, sixteen dashed “idle”, 2.59 s; “A partition goes to one worker.” RabbitMQ, 1 queue: all twenty filled, 0.52 s; “A job goes to the next free worker.” The cells pop in on arrival. Click 1: Kafka becomes 20 partitions, the idle cells fill with P4–P19, and 2.59 s becomes 0.52 s. Click 2: “RabbitMQ hands out jobs. Kafka hands out partitions.” Footnote: “Recorded in demo 02 · 200 jobs × 50 ms · RabbitMQ prefetch 10”.
+**On screen:** two rows of 20 worker cells. Kafka, 4 partitions: four orange cells P0–P3, sixteen dashed “idle”, 2.5 s; “A partition goes to one worker.” RabbitMQ, 1 queue: all twenty filled, 0.5 s; “A job goes to the next free worker.” The cells pop in on arrival. Click 1: Kafka becomes 20 partitions, the idle cells fill with P4–P19, and 2.5 s becomes 0.5 s. Click 2: “RabbitMQ hands out jobs. Kafka hands out partitions.” Footnote: “Recorded in demo 02 · 200 jobs × 50 ms · RabbitMQ prefetch 10”.
 
 **Stage cue:** Demo 4 partition đã chạy ở slide 9. Sau câu “What would you change…?”, dừng cho khán giả đoán, rồi chạy lại Kafka với 20 partition, xong mới bấm click 1. Chuyện chi phí khi scale (partition chỉ tăng, key bị dời): để dành cho slide 11.
 
 <!-- script-start -->
-Four. Sixteen sat idle. I expected twenty.
+RabbitMQ: half a second. Kafka: two and a half seconds.
 
-On RabbitMQ, all twenty worked, and the jobs finished in half a second. Kafka took two point six seconds.
+Kafka isn't slow. Only four of the twenty workers got work. Sixteen sat idle. I expected twenty.
 
 In a consumer group, one partition goes to one worker. Four partitions, four busy workers. Starting more processes didn't change that.
 
@@ -214,16 +214,16 @@ That's the difference: RabbitMQ hands out jobs. Kafka hands out partitions.
 
 ### Slide 11 — Need more workers?
 
-**On screen:** two dark cards, each with one scaling knob (− / number / +). RabbitMQ, “Workers”, click 1: + is pressed and the count goes 4 → 8 (four worker boxes pop in), then − is pressed and it settles at 6; “Up or down, any time, by the dev”. Kafka, “Partitions”, click 2: + goes 4 → 8 (P4–P7 pop in), then − shakes, turns red, and an “only goes up” tag pops in; “A topic change, often by ops”. Click 3: “RabbitMQ: add workers. Kafka: plan partitions up front.”
+**On screen:** two dark cards, each with one scaling knob (− / number / +). RabbitMQ, “Workers”, click 1: + is pressed and the count goes 4 → 8 (four worker boxes pop in), then − is pressed and it settles at 6; “Up or down, any time, by the dev”. Kafka, “Partitions”, click 2: + goes 4 → 8 (P4–P7 pop in), then − shakes, turns red, and an “only goes up” tag pops in; “A topic change, often by ops / Keys move: order can break”. Click 3: “RabbitMQ: add workers. Kafka: plan partitions up front.”
 
-**Stage cue:** Một ý thôi: scale bằng cách vặn cái gì. Để animation chạy xong rồi mới nói câu kế. Thứ tự message và chuyện key bị dời chỉ nói nếu có người hỏi.
+**Stage cue:** Một ý thôi: scale bằng cách vặn cái gì. Để animation chạy xong rồi mới nói câu kế. Chuyện key bị dời nói một câu ở click 2; chi tiết hash chỉ nói nếu có người hỏi.
 
 <!-- script-start -->
 For a PHP team, this matters more than the half second.
 
 On RabbitMQ, the knob is workers. The developer turns it up or down, any time.
 
-On Kafka, the knob is partitions. Turning it is a topic change, often for ops. And it only goes up.
+On Kafka, the knob is partitions. Turning it is a topic change, often for ops. It only goes up. And keys move to new partitions, so order per key can break.
 
 So on RabbitMQ, we add workers. On Kafka, we plan partitions up front.
 <!-- script-end -->
@@ -320,7 +320,7 @@ Thank you. I would be happy to take questions.
 
 ## Live demo commands (demo 02)
 
-From [demo 02](../demo/02-scale-consumers/README.md) and the [shared setup](../demo/README.md#one-time-setup). The benchmark clock starts after the workers are ready, so Kafka's group settle (~7–18 s per run) is dead air, not part of the result. New timings will differ a little from the slides' 0.52 s and 2.59 s; the busy/idle counts are the point.
+From [demo 02](../demo/02-scale-consumers/README.md) and the [shared setup](../demo/README.md#one-time-setup). The benchmark clock starts after the workers are ready, so Kafka's group settle (~7–18 s per run) is dead air, not part of the result. New timings will differ a little from the measured 0.52 s and 2.59 s (shown rounded: 0.5 s, 2.5 s); the busy/idle counts are the point.
 
 ```bash
 # host (repo root), once: start the brokers and the php container
